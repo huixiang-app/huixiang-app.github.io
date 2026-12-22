@@ -57,7 +57,7 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
 :lang(en) .wide { display: block; }
 .small { font-size: 0.875rem; line-height: 1.65; color: var(--soft); }
 .small a { white-space: nowrap; }
-:lang(en) .small { text-wrap: pretty; }
+:lang(en) :is(.small, details p, .prose p) { text-wrap: pretty; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;

@@ -1,6 +1,6 @@
 // 首页的房间：往下翻，窗一扇一扇开，一天过完，天黑；天又亮了，人走到手机跟前，看它怎么用；翻到最后回到同一间房，只开着一扇窗。
 // 滚动条照常滚，这里只决定「翻到这儿，房间该是什么样子、人站在哪儿、哪段字在墙上」。
-import { COUNT, LOOKS, TALL, createRoom, mixLook, seen, stand, windowAt } from './room.js?v=537bc39048'
+import { COUNT, LOOKS, TALL, createRoom, mixLook, seen, stand, windowAt } from './room.js?v=0d0d72970f'
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ramp = (v, from, to) => clamp((v - from) / (to - from))
