@@ -1,6 +1,6 @@
 // 首页的房间：往下翻，窗一扇一扇开，一天过完，天黑；天又亮了，人走到手机跟前，看它怎么用；翻到最后回到同一间房，只开着一扇窗。
 // 滚动条照常滚，这里只决定「翻到这儿，房间该是什么样子、人站在哪儿、哪段字在墙上」。
-import { COUNT, LOOKS, TALL, createRoom, mixLook, seen, stand, windowAt } from './room.js?v=0d0d72970f'
+import { COUNT, LOOKS, TALL, createRoom, mixLook, seen, stand, windowAt } from './room.js?v=57ce2ddbbe'
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ramp = (v, from, to) => clamp((v - from) / (to - from))
@@ -420,5 +420,15 @@ export async function story(root, last, write) {
     const s = scenes.find((x) => x.words.contains(e.target))
     if (s && (s.shown < 1 || -root.getBoundingClientRect().top < s.from) && e.target.matches(':focus-visible')) scrollTo({ top: root.offsetTop + s.from + (s === on.hero ? 0 : innerHeight * 0.13), behavior: 'instant' })
   })
-  return { answer(value) { answered = value; wake() } }
+  return {
+    /** 第一天答到哪一步了。返回人离站定还差多远：没走到、快走开了都不是 0。 */
+    answer(value) {
+      answered = value
+      wake()
+      if (root.classList.contains('still')) return 0 // 静止的图，字一直都在
+      const y = -root.getBoundingClientRect().top
+      const way = clamp(y, on.first.from + innerHeight * 0.13, on.first.to - innerHeight * 0.13) - y
+      return Math.abs(way) < 2 ? 0 : way
+    },
+  }
 }
