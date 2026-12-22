@@ -1,7 +1,7 @@
 // 一间房间：后墙上 28 扇正圆的窗，七扇一排，四排。窗开着，天光和太阳就照进来。
 // 光可以相加，所以每扇窗照亮房间的样子提前算好（light.js，由 room/ 里的程序算），这里按开合加起来，再逐像素画。
 // 只在画面有变化时才画一帧；浏览器不支持时返回 null，页面用静止的图。
-import { AMB, BASE, K, MIX, NX, NY, NZ } from './light.js?v=57ce2ddbbe'
+import { AMB, BASE, K, MIX, NX, NY, NZ } from './light.js?v=fc891fb4eb'
 
 const R = 0.36 // 窗的半径；两扇窗的间距是 1
 const KX = 0.35 // 算光时太阳在的地方：每落下 1，往旁边 KX、往屋里 KZ（room/bake.cpp）

@@ -7,10 +7,11 @@ let going // 正在走的那一段；停下来就没有了
 const roomEl = document.querySelector('#room')
 if (roomEl) {
   // 字先上屏，再开房间：显卡忙的时候，光是开画布就能卡住好几秒。房间画不出来也不要紧：底下有一张静止的图
-  const room = Promise.all([import('./story.js?v=57ce2ddbbe'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
+  const room = Promise.all([import('./story.js?v=fc891fb4eb'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
   firstDay(roomEl.querySelector('.app'), room)
   header(document.querySelector('.site-header'))
   for (const link of document.querySelectorAll('[data-walk]')) link.addEventListener('click', walk)
+  film(document.querySelector('.peek'), document.querySelector('#film'))
 }
 
 /** 等第一眼的字真的画出来。 */
@@ -106,6 +107,123 @@ function stroll(way, arrived) {
     arrived?.()
   }
   requestAnimationFrame(step)
+}
+
+/** 短片：点一下，那扇小圆窗放大成整块屏幕；关上、看完，再缩回原处，人还在刚才那面墙跟前。没点开以前什么也不下载。
+    横的竖的各一版，时间线一模一样：手机一转，从同一刻换成另一版接着放。 */
+function film(link, box) {
+  const video = box.querySelector('video')
+  const close = box.querySelector('button')
+  let place = 0 // 点开的时候，页面翻到哪儿
+  let moving // 正在张开或者缩回的那段动画，停着就没有
+  let shutting = false
+  let fading // 关的时候，声音一点点轻下去
+  let loud = 1 // 关之前多大声
+  let over = false // 在系统的全屏里放完了，正要出来，出来就关上
+  /** 从小圆窗开到四角都露出来；减少动态时只淡入淡出。 */
+  const iris = (direction) => {
+    const { left, top, width } = link.firstElementChild.getBoundingClientRect()
+    const [x, y] = [left + width / 2, top + width / 2]
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    const circle = (r) => ({ clipPath: `circle(${r}px at ${x}px ${y}px)` })
+    return box.animate(calm.matches ? [{ opacity: 0 }, { opacity: 1 }] : [circle(width / 2), circle(far)], { duration: calm.matches ? 160 : 900, easing: 'cubic-bezier(0.6, 0, 0.2, 1)', direction, fill: 'both' })
+  }
+  /** iPhone 上状态栏和工具栏跟着片子暗下来。Safari 只认刚贴到屏幕边上的窄条（见 README），所以全张开了才贴，关之前撕掉。 */
+  const dim = (on) => {
+    for (const el of box.querySelectorAll('i')) el.remove()
+    if (on && CSS.supports('-webkit-touch-callout', 'none')) box.append(...['', 'low'].map((name) => Object.assign(document.createElement('i'), { className: name })))
+  }
+  const whole = () => document.fullscreenElement || video.webkitDisplayingFullscreen // 系统的全屏，iPhone 上是后一个。它管着的时候别去动
+  const upright = matchMedia('(max-aspect-ratio: 9/10)') // 和 <source> 上写的一样
+  /** 正放着的不是该放的那一版（横的、竖的），就从同一刻换过去；上回断了网没取到的，也重新取。 */
+  const fit = () => {
+    const right = video.currentSrc.includes('-tall') === upright.matches
+    const lost = video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
+    if (!video.currentSrc || (right && !lost) || whole()) return
+    const { currentTime, paused } = video
+    video.load()
+    video.currentTime = currentTime
+    if (!paused) video.play().catch(() => {})
+  }
+  link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !box.showModal) return // 在新标签页里打开，或者浏览器太老：直接看视频文件
+    e.preventDefault()
+    place = scrollY
+    box.toggleAttribute('data-keys', !e.detail)
+    video.controls = !e.detail
+    fit()
+    const { currentTime } = video
+    if (currentTime) video.currentTime = currentTime // 不说清楚从哪儿接着放，Safari 会跳到最近的关键帧，差出两三秒
+    box.showModal()
+    video.focus({ preventScroll: true }) // 键盘直接管得到它
+    video.play().catch(() => { video.controls = true }) // 不让自动放，就把按钮摆出来
+    const opening = (moving = iris('normal'))
+    opening.finished.then(() => {
+      if (shutting) return // 半路又缩回去了
+      opening.cancel() // 全张开就把圆撤掉，不然手机一转盖不住边
+      moving = undefined
+      dim(true)
+    }, () => {})
+  })
+  const stay = () => { if (scrollY !== place) scrollTo({ top: place, behavior: 'instant' }) } // Safari 里翻页键会带着底下的页面走
+  const shut = () => {
+    if (shutting) return
+    shutting = true
+    stay()
+    dim(false)
+    if (moving) moving.reverse() // 还没全张开：从半路缩回去，不先跳到最大
+    else moving = iris('reverse')
+    moving.finished.then(() => box.close(), () => {})
+    loud = video.volume
+    let left = 8
+    fading = setInterval(() => {
+      if (--left) video.volume = (loud * left) / 8
+      else { clearInterval(fading); video.pause() }
+    }, 45)
+  }
+  // 不管怎么关上的（连按两次 Esc，浏览器会不等人直接关），都收拾回原样，不留到下一回。
+  box.addEventListener('close', () => {
+    clearInterval(fading)
+    video.pause()
+    if (video.currentTime > video.duration - 9) video.currentTime = 0 // 看完了，或者在最后那一镜里关的：下回从头放
+    if (shutting) video.volume = loud
+    moving?.cancel()
+    moving = undefined
+    shutting = over = false
+    stay() // 翻页的惯性可能刚停
+  })
+  /** 手机转了方向，或者从系统的全屏里出来（在里头可能已经转过、放完了）。 */
+  const turn = () => {
+    if (!box.open || shutting) return
+    if (over && !whole()) return shut()
+    fit()
+    dim(true)
+  }
+  upright.addEventListener('change', turn)
+  for (const left of ['fullscreenchange', 'webkitendfullscreen']) video.addEventListener(left, turn)
+  box.addEventListener('keydown', (e) => { if (e.key === 'Tab') box.toggleAttribute('data-keys', true) }) // 用键盘的人才看得到焦点框：手指点开，Safari 也会画
+  // 手指、鼠标点开的，先不给播放按钮：iPhone 会把它们摆在正中、压上一层黑，正好糊住第一句话。碰一下画面、动一下鼠标、按一下键，就有了。
+  const tools = () => { if (!moving) video.controls = true }
+  box.addEventListener('click', tools)
+  box.addEventListener('keydown', tools)
+  box.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') tools() })
+  box.addEventListener('cancel', (e) => { e.preventDefault(); shut() })
+  close.addEventListener('click', (e) => { e.preventDefault(); shut() })
+  // 空格停、放：Safari 的视频从来不认，还会去翻底下的页面；别的浏览器有按钮才认。
+  video.addEventListener('keydown', (e) => {
+    if (e.key !== ' ' || (video.controls && !('webkitPresentationMode' in video))) return
+    e.preventDefault()
+    if (video.paused) video.play()
+    else video.pause()
+  })
+  video.addEventListener('play', () => { over = false })
+  // 放完了，停在最后那句话上往回缩，不闪回开头；在系统的全屏里，先从那里头出来。
+  video.addEventListener('ended', () => {
+    over = !!whole()
+    if (!over) shut()
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    else video.webkitExitFullscreen()
+  })
 }
 
 /** 页头：在房间里一直是同一个，夜里字变白（天黑、天亮的路上怎么退，在 story.js）。房间翻走以前它先退净，不压着后面的正文；
