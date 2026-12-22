@@ -2,61 +2,76 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <title>隐私说明 | 回响</title>
-  <meta name="description" content="回响是一个安静的生活管理工具：清空脑子，选今天的一步，每周回看，不断档。不用搭建。">
+  <meta name="description" content="回响是一个 iPhone 和 Mac 应用，每天给你一件两分钟就能开始的小事，陪你走四段路：站稳、看清、试试、定下。没有账号，没有广告，写下的都是你自己的文件。">
+  <meta name="theme-color" content="#ced5e7">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://huixiang-app.github.io/zh/privacy/">
   <link rel="alternate" hreflang="en" href="https://huixiang-app.github.io/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://huixiang-app.github.io/zh/privacy/">
   <link rel="alternate" hreflang="x-default" href="https://huixiang-app.github.io/privacy/">
   <meta property="og:url" content="https://huixiang-app.github.io/zh/privacy/">
+  <meta property="og:image" content="https://huixiang-app.github.io/assets/og-zh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="一间安静的房间，墙上二十八扇圆窗，清晨的光落在地上。写着：不知道往哪走，就先走一步。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:title" content="隐私说明 | 回响">
-  <meta property="og:description" content="回响是一个安静的生活管理工具：清空脑子，选今天的一步，每周回看，不断档。不用搭建。">
+  <meta property="og:description" content="回响是一个 iPhone 和 Mac 应用，每天给你一件两分钟就能开始的小事，陪你走四段路：站稳、看清、试试、定下。没有账号，没有广告，写下的都是你自己的文件。">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=a1fee8f7e0">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css?v=537bc39048">
+  <script type="module" src="/assets/main.js?v=537bc39048"></script>
 </head>
 <body>
 <a class="skip-link visually-hidden" href="#top">跳到正文</a>
-<header class="site-header wrap">
-  <a class="brand" href="/zh/"><svg class="mark" viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#B8382A"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#F4EFE4" stroke-width="72" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>回响</span></a>
+<header class="site-header">
+  <a class="brand" href="/zh/"><svg class="mark" viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2F7BE0"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回响</span></a>
   <nav aria-label="主导航">
     <ul>
-      <li><a href="/zh/#four">四件小事</a></li>
-      <li><a href="/zh/#why">有什么不同</a></li>
+      <li><a href="/zh/#road">四段路</a></li>
+      <li><a href="/zh/#yours">你的文件</a></li>
       <li><a href="/zh/#faq">常见问题</a></li>
       <li class="lang-link"><a href="/privacy/" lang="en" hreflang="en">English</a></li>
     </ul>
   </nav>
 </header>
 <main>
-  <article class="prose wrap">
+  <article class="prose">
     <h1 id="top" tabindex="-1">隐私说明</h1>
     <p class="updated">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
     <h2>谁在负责</h2>
     <p>Vincent Lu，荷兰。联系方式：vincentluting@gmail.com。</p>
     <h2>本站不做的事</h2>
-    <p>本站不用 Cookie，不放广告追踪，不出售也不转让你的数据。本站不统计访问量。</p>
-    <h2>谁在处理这些数据</h2>
-    <p>网站放在 GitHub Pages 上，它会为了安全记录访客的 IP 地址。</p>
+    <p>本站不用 Cookie，不往你的浏览器里存东西，不放广告追踪，也不出售、不转让你的数据。本站不统计访问量。</p>
+    <h2>网站放在哪儿</h2>
+    <p>放在 GitHub Pages 上，它会为了安全记录访客的 IP 地址。</p>
     <h2>你的权利</h2>
     <p>你随时可以写信到 vincentluting@gmail.com，要一份副本、要求更正或删除。你也可以向所在国家的数据保护机构投诉。</p>
     <h2>回响应用：收集什么</h2>
     <p>回响应用不收集你的数据：没有账号，没有统计，没有广告。你写的东西存在你自己的设备上；打开 iCloud 时，也存在你自己的 iCloud 里，由苹果在你的设备之间同步。我们看不到，也拿不到。</p>
+    <p>健康记录默认只留在这台设备上，不进 iCloud；除非你自己选择放进去。</p>
     <h2>回响应用：「小组」传什么</h2>
     <p>只有你加入「小组」以后，应用才会把这几样送到我们的中转信箱（放在 Cloudflare 的服务器上）：你起的名字；最近两周每一天是「做到了」「休息」还是「还没说」；你给谁鼓过掌、叫过一声。具体做了哪件事、日记、健康记录，一样都不送。</p>
     <p>这些内容在你的设备上用邀请码加密以后才送出去，钥匙只在小组成员手里，我们和 Cloudflare 都看不懂。Cloudflare 能看到连接用的网络地址。谁 60 天没有更新，他那一份自动删除；退出小组时当场删除。</p>
     <h2>回响应用：别的联网</h2>
-    <p>只有你用到这些功能时才联网，连的是你选的那一家，不是我们：「新闻」向你订阅的媒体取文章；在「书影音」里搜索时，把你输入的书名、片名发给 Bangumi、TMDB 或 Open Library；打开 AI 并填了你自己的服务地址和密钥后，把对话发给那一家。它们各有自己的隐私政策。从本站下载的 Mac 版每天最多一次问一下有没有新版本，不带任何个人信息。</p>
+    <p>只有你用到这些功能时才联网，连的是那一家，不是我们。它们看得到你的网络地址和你发过去的内容，各有自己的隐私政策：</p>
+    <p>「新闻」向你订阅的媒体取文章和配图。在「书影音」里搜索时，把你输入的名字发给 Bangumi、TMDB 或 Open Library。剪藏会打开你给的网址。</p>
+    <p>AI 默认关着。你填了自己的服务地址和密钥后，发出的内容交给那一家。</p>
+    <p>用嘴说：设备自己听不懂你的语言时，声音经过苹果识别，第一次会先问你。</p>
+    <p>日记自动填地点和天气，默认关着。打开后，地名由苹果查，你大概的位置会发给 Open-Meteo 查天气。</p>
+    <p>电脑版每天最多问一次有没有新版本，不带任何个人信息。</p>
     <h2>回响应用：删除数据</h2>
     <p>在小组里的话，先点「退出小组」；然后删掉应用，并在 iCloud 设置里删掉「回响」的数据，就全部删干净了。有问题写信到 vincentluting@gmail.com。</p>
   </article>
 </main>
-<footer class="site-footer wrap">
-  <p>© 2026 回响</p>
+<footer class="site-footer">
+  <p>© 2026 回响 <span>一个人在荷兰做。</span></p>
   <nav aria-label="页脚">
     <ul>
       <li><a href="/zh/">首页</a></li>

@@ -2,101 +2,178 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <title>Two minutes to a clear day | Echo</title>
-  <meta name="description" content="Echo is a calm life-management tool: empty your head, pick one step for today, look back each week, and keep going. Nothing to set up.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Not sure what’s next? Take one step | Echo</title>
+  <meta name="description" content="Echo is an app for iPhone and Mac. It gives you one small thing a day, two minutes to start, along four stretches: steady, see, try, settle. No account, no ads, and what you write stays in your own files.">
+  <meta name="theme-color" content="#ced5e7">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://huixiang-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://huixiang-app.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://huixiang-app.github.io/zh/">
   <link rel="alternate" hreflang="x-default" href="https://huixiang-app.github.io/">
   <meta property="og:url" content="https://huixiang-app.github.io/">
+  <meta property="og:image" content="https://huixiang-app.github.io/assets/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A quiet room with twenty-eight round windows, morning light on the floor. It says: Not sure what’s next? Take one step.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Two minutes to a clear day | Echo">
-  <meta property="og:description" content="Echo is a calm life-management tool: empty your head, pick one step for today, look back each week, and keep going. Nothing to set up.">
+  <meta property="og:title" content="Not sure what’s next? Take one step | Echo">
+  <meta property="og:description" content="Echo is an app for iPhone and Mac. It gives you one small thing a day, two minutes to start, along four stretches: steady, see, try, settle. No account, no ads, and what you write stays in your own files.">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=b9f8f2e56b">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css?v=537bc39048">
+  <script type="module" src="/assets/main.js?v=537bc39048"></script>
+  <link rel="modulepreload" href="/assets/story.js?v=537bc39048">
+  <link rel="modulepreload" href="/assets/room.js?v=537bc39048">
+  <link rel="modulepreload" href="/assets/light.js?v=537bc39048">
 </head>
-<body>
+<body class="home">
 <a class="skip-link visually-hidden" href="#top">Skip to main content</a>
-<header class="site-header wrap">
-  <a class="brand" href="/"><svg class="mark" viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#B8382A"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#F4EFE4" stroke-width="72" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>Echo</span></a>
-  <nav aria-label="Primary">
+<header class="site-header">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2F7BE0"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Echo</span></a>
+  <nav aria-label="Main">
     <ul>
-      <li><a href="#four">Four things</a></li>
-      <li><a href="#why">Why Echo</a></li>
+      <li><a href="#road">The road</a></li>
+      <li><a href="#yours">Your files</a></li>
       <li><a href="#faq">Questions</a></li>
       <li class="lang-link"><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a></li>
     </ul>
   </nav>
 </header>
 <main>
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">In development</p>
-      <h1 id="top" tabindex="-1">Two minutes to a clear day.</h1>
-      <p class="lead">Echo turns life management into four small things: empty your head, pick one step for today, look back each week, and keep going. There is nothing to set up.</p>
-    </div>
-    <figure class="mock" aria-hidden="true">
-      <div class="mock-card">
-        <p class="mock-kicker">Today</p>
-        <div class="mock-block">
-          <span class="mock-label">One thing</span>
-          <p class="mock-task"><span class="mock-check"></span><span>Reply to the landlord</span><span class="mock-meta">2 min</span></p>
+  <div class="room" id="room">
+    <div class="room-track" aria-hidden="true"><div class="room-view"><picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/art/dawn-tall.webp?v=537bc39048" width="1163" height="3000"><img src="/assets/art/dawn-wide.webp?v=537bc39048" alt="" width="3120" height="2080" fetchpriority="high" decoding="async"></picture><canvas></canvas><i class="eye at-hero"></i><i class="eye at-first"></i><i class="eye at-road"></i><i class="eye at-night"></i><i class="eye at-stand"></i><i class="eye at-yours"></i><p class="caption">Do one small thing, and a window opens.</p></div></div>
+    <section class="scene hero" aria-labelledby="top">
+      <div class="pin"><div class="words">
+        <h1 id="top" tabindex="-1"><span>Not sure what’s next?</span> <span>Take one step.</span></h1>
+        <p class="lead"><span>Echo is an app for iPhone and Mac.</span> <span>One small thing a day, two minutes to start.</span></p>
+        <div class="act"><a class="btn" href="#first" data-walk>Try day one</a><p class="small">Still in the making, not released yet.</p></div>
+      </div></div>
+    </section>
+    <section id="first" tabindex="-1" class="scene first" aria-labelledby="first-title">
+      <div class="pin"><div class="words">
+        <div class="say" aria-live="polite">
+          <div><h2 id="first-title">Day one, one small thing.</h2><p class="lead">Try it. All three answers count.</p></div>
+          <div hidden><p class="title">First window, open.</p><p class="lead"><a href="#road" data-walk>Twenty-seven to go</a>, one a day.</p></div>
         </div>
-        <div class="mock-block">
-          <span class="mock-label">This week</span>
-          <div class="mock-bar"><span></span></div>
-          <span class="mock-count">3 of 5 steps</span>
-        </div>
-        <div class="mock-block">
-          <span class="mock-label">Quick notes</span>
-          <ul>
-            <li>Book the dentist</li>
-            <li>Idea: a weekend trip</li>
+        <div class="hand phone"><div class="screen app" data-steps="[[&quot;Go for a ten-minute walk, no headphones&quot;,&quot;Get the body moving and the mind follows.&quot;,&quot;Step outside, take three breaths, come back&quot;],[&quot;Pick a time to go to bed tonight and write it down&quot;,&quot;Steady sleep steadies the rest.&quot;,&quot;Put the phone down ten minutes earlier than last night&quot;],[&quot;Clear half of your desk&quot;,&quot;Less mess in sight, a little more ease inside.&quot;,&quot;Take three things off your desk&quot;],[&quot;Drink a glass of water before you look at your phone&quot;,&quot;Start the day in your own hands, not with messages.&quot;,&quot;Go and drink a glass of water now&quot;],[&quot;Write down the one thing you most want to get done tomorrow&quot;,&quot;Tomorrow you’ll wake up knowing what comes first.&quot;,&quot;Decide tomorrow’s first thing and say it out loud&quot;],[&quot;Find fifteen minutes of daylight&quot;,&quot;Light helps bring your days back into rhythm.&quot;,&quot;Stand by a window for two minutes&quot;],[&quot;Eat one meal properly, no screens&quot;,&quot;Looking after yourself is the ground you walk on.&quot;,&quot;The first five bites of this meal, no screens&quot;]]" data-walked="Walked today." data-aside="Set aside for today.">
+          <div class="app-bar" aria-hidden="true"><svg class="mark" viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2F7BE0"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.03 2.34 2.34 0 0 0 0 3.84 2.34 2.34 0 0 1-2.33 4.03 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.03 2.34 2.34 0 0 0 0-3.84 2.34 2.34 0 0 1 2.33-4.03 2.34 2.34 0 0 0 3.32-1.91M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><svg viewBox="0 0 24 24"><path d="m21 21-4.34-4.34M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></div>
+          <p class="app-small app-day">Monday</p>
+          <svg class="app-dots" viewBox="3.4 0 81 27" aria-hidden="true"><circle cx="6.75" cy="6.75" r="3"/><circle cx="20.25" cy="6.75" r="3"/><circle cx="33.75" cy="6.75" r="3"/><circle cx="47.25" cy="6.75" r="3"/><circle cx="60.75" cy="6.75" r="3"/><circle cx="74.25" cy="6.75" r="3"/><circle cx="6.75" cy="20.25" r="3"/><circle cx="20.25" cy="20.25" r="3"/><circle cx="33.75" cy="20.25" r="3"/><circle cx="47.25" cy="20.25" r="3"/><circle cx="60.75" cy="20.25" r="3"/><circle cx="74.25" cy="20.25" r="3"/><circle class="on" cx="6.75" cy="6.75" r="3.4"/></svg>
+          <div aria-live="polite"><p class="app-title">Go for a ten-minute walk, no headphones</p><p class="app-why">Get the body moving and the mind follows.</p></div>
+          <div class="app-start">
+            <button type="button" class="app-main" data-start disabled>Start: just the first two minutes</button>
+            <p><button type="button" class="app-small" data-smaller disabled>Smaller</button><button type="button" class="app-small" data-swap disabled>Another one</button></p>
+          </div>
+          <ul class="app-answers" role="list" hidden>
+            <li><button type="button" data-answer="done">Did it<span></span></button></li>
+            <li><button type="button" data-answer="stuck">Got stuck<span>Tomorrow’s will be smaller</span></button></li>
+            <li><button type="button" data-answer="later">Set it aside<span>That’s fine too</span></button></li>
           </ul>
-        </div>
+          <p class="app-back"><button type="button" class="app-small" data-undo hidden>Put back</button></p>
+        </div></div>
+      </div></div>
+    </section>
+    <section id="road" tabindex="-1" class="scene road" aria-labelledby="road-title">
+      <div class="pin"><div class="words">
+        <h2 id="road-title" class="lead">Four stretches, twenty‑eight small things</h2>
+        <ol role="list">
+          <li><h3>Steady</h3><p>Start with sleep and movement.</p></li>
+          <li><h3>See</h3><p>What gives you energy, what wears you out.</p></li>
+          <li><h3>Try</h3><p>Turn a guess into a small experiment.</p></li>
+          <li><h3>Settle</h3><p>Pick one way and walk it for three months.</p></li>
+        </ol>
+        <p class="day" aria-hidden="true"><b></b> <span></span></p>
+        <script type="application/json" id="days">{"day":"Day {n}","steps":["Go for a ten-minute walk, no headphones","Pick a time to go to bed tonight and write it down","Clear half of your desk","Drink a glass of water before you look at your phone","Write down the one thing you most want to get done tomorrow","Find fifteen minutes of daylight","Eat one meal properly, no screens","Write down one moment this week that gave you energy","Write down what tired you most this week, and why","Ask a friend: when do I seem most alive?","Think of something you could do for a whole afternoon as a child, and write it down","Write down someone you envied lately, and what you envied","Read back this week’s words and mark the ones that repeat","Write a guess: maybe I am suited to…","Find someone who does this and ask them one question","Spend one real hour doing what you guessed","Explain something you know to someone","Find three people who do this and see how they started","Make the smallest version and show it to one person","Of what you tried, write down the one you most want to do again","Write down the hardest step on this way","From what you tried, pick one to walk for three months","Set a fixed time each week to do it","Tell someone you’re trying it for three months","Do the first week’s thing","Write down one thing you will do less of to make room","Write down what, in three months, would tell you it was right","Read back what you wrote along the way and leave yourself a line"]}</script>
+      </div></div>
+    </section>
+    <section class="scene night" aria-labelledby="night-title">
+      <div class="pin"><div class="words">
+        <h2 id="night-title"><span>Gone for a few days?</span> <span>The windows stay open.</span></h2>
+        <p class="lead"><span>No streaks to break.</span> <span>Missed days don’t show up as gaps.</span></p>
+      </div></div>
+    </section>
+    <section class="scene back" aria-labelledby="back-title">
+      <div class="pin"><div class="words">
+        <h2 id="back-title"><span>When you come back,</span> <span>it says one thing:</span></h2>
+      </div></div>
+    </section>
+    <section class="scene screens" aria-labelledby="screens-title">
+      <div class="pin"><div class="words">
+        <h2 id="screens-title">Open it. One thing.</h2>
+        <p class="lead">Even on a flat day, you’ll know what to do first. <span class="part wide">The same three pages on iPhone and Mac.</span></p>
+        <ol role="list">
+          <li><h3>Today</h3><p>One thing, one reason, one button. Each day you walk lights a dot.</p></li>
+          <li><h3>Direction</h3><p>Write what you want to try as a question. Then try things until you can answer it.</p></li>
+          <li><h3>Memories</h3><p>Every step you took, in the words you wrote that day.</p></li>
+        </ol>
+      </div></div>
+    </section>
+    <section id="yours" tabindex="-1" class="scene yours" aria-labelledby="yours-title">
+      <div class="pin"><div class="words">
+        <h2 id="yours-title">What you write is yours.</h2>
+        <p class="lead">Your journal and notes are plain text files on your own device. If you ever stop using Echo, the files are still there.</p>
+      </div></div>
+    </section>
+    <div class="stand-track"><div class="stand-view">
+      <div class="paper"><p class="small">2026-12-21 River walk.md</p><p>Windy, but I walked for forty minutes.</p><p>I didn’t work anything out on the way back. It just felt lighter.</p><p>The flower shop says I can come again on Saturday.</p></div>
+      <ul class="phones" role="list">
+        <li class="phone"><div class="screen"><img src="/assets/shots/en-back.webp?v=537bc39048" alt="The Today page after a few days away: “Last time, you stopped here. You wrote ‘Helped at the flower shop for an hour. I want to go again’.” and one button, “Carry on”." width="780" height="1580" loading="lazy" decoding="async"></div></li>
+        <li class="phone"><div class="screen"><img src="/assets/shots/en-today.webp?v=537bc39048" alt="The Today page: a grid of walked days, then today’s one thing, “Explain something you know to someone”, and a start button." width="780" height="1580" loading="lazy" decoding="async"></div></li>
+        <li class="phone"><div class="screen"><img src="/assets/shots/en-direction.webp?v=537bc39048" alt="The Direction page: the question being tried, “Could working with plants be for me?”, then the four stretches and this week’s things." width="780" height="1580" loading="lazy" decoding="async"></div></li>
+        <li class="phone"><div class="screen"><img src="/assets/shots/en-memory.webp?v=537bc39048" alt="The Memories page: the walked days as dots, then dated lines such as “Helped at the flower shop for an hour. I want to go again”." width="780" height="1580" loading="lazy" decoding="async"></div></li>
+      </ul>
+    </div></div>
+    <i class="melt"></i><i class="melt low"></i><i class="rim"></i><i class="rim low"></i>
+  </div>
+
+  <div class="sheet">
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">To be clear</h2>
+      <ul role="list">
+        <li><h3>No account</h3><p>Open it and start. Nothing to sign up for.</p></li>
+        <li><h3>No analytics</h3><p>I can’t see when you open it or what you write.</p></li>
+        <li><h3>No ads</h3><p>And nothing you write is used to recommend you things.</p></li>
+        <li><h3>AI is opt-in</h3><p>If you want it, connect the AI service you choose.</p></li>
+        <li><h3>Health stays on device</h3><p>Health records stay on this device by default, outside iCloud.</p></li>
+        <li class="small">The screens are real; the people and events in them are made up.</li>
+      </ul>
+    </section>
+    <section class="fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">It may not be for you</h2>
+      <ul role="list">
+        <li>You already have a method that works. Keep it.</li>
+        <li>You need to write documents and run projects with a team.</li>
+        <li>You are in a bad place and need help. Echo is not treatment, and there is no person on the other end. Please contact a doctor or a local helpline first.</li>
+      </ul>
+    </section>
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div>
+        <details name="faq" open><summary>Can I use it now?</summary><p>It is still being made, not publicly released, and there is no opening date yet. I use the Mac and iPhone versions every day.</p></details>
+        <details name="faq"><summary>Is it only ever one thing a day?</summary><p>No. It starts with one so that starting is easy. Once you have found your stride, switch to Everything in Settings: to-dos, a journal, notes, habits and money are all there, and you open only what you need.</p></details>
+        <details name="faq"><summary>Is there a Windows or Android version?</summary><p>In progress, not yet tested on real devices.</p></details>
+        <details name="faq"><summary>What will it cost?</summary><p>Not decided yet.</p></details>
+        <details name="faq"><summary>Will I have a direction after the four stretches?</summary><p>No promise. You’ll have your own record: what you tried, where you got stuck, what you’d do again.</p></details>
+        <details name="faq"><summary>Where is my writing kept?</summary><p>On your own device and, if you turn on iCloud, in your own iCloud, where Apple keeps your Mac and iPhone in step. I have no server that stores your writing.</p></details>
       </div>
-      <figcaption>Illustration, not a screenshot.</figcaption>
-    </figure>
-  </section>
-  <section id="four" class="block wrap">
-    <h2>Four small things, every week</h2>
-    <ol class="steps" role="list">
-      <li><h3>Empty your head</h3><p>Write things down the moment they show up. No folders to choose first.</p></li>
-      <li><h3>Pick one step for today</h3><p>Each day, choose one thing you can start in two minutes.</p></li>
-      <li><h3>Look back each week</h3><p>Two short questions show what got done and where you got stuck.</p></li>
-      <li><h3>Keep going</h3><p>Send your week to one person you trust. It is easier to continue when someone sees it.</p></li>
-    </ol>
-  </section>
-  <section id="why" class="block wrap">
-    <h2>Why it's different</h2>
-    <ul class="cards" role="list">
-      <li><h3>Nothing to set up</h3><p>No blank canvas and no system to learn first. The structure is ready. Two minutes in, you're using it.</p></li>
-      <li><h3>Your files stay yours</h3><p>In the Mac app, what you write is saved as plain files on your own computer. If you stop using Echo, they are still there.</p></li>
-      <li><h3>AI that doesn't guess</h3><p>AI is optional and off by default. When you turn it on, it is told to quote your own words, not to guess.</p></li>
-    </ul>
-  </section>
-  <section class="block wrap">
-    <div class="note">
-      <h2>Where things stand</h2>
-      <p>Echo is a Mac app today, and its maker uses it every day. A version for everyone is being built, and some parts described on this page aren't finished yet.</p>
-    </div>
-  </section>
-  <section id="faq" class="block wrap" aria-labelledby="faq-title">
-    <h2 id="faq-title">Questions</h2>
-    <div class="faq">
-      <details name="faq"><summary>Can I use it now?</summary><p>Not yet.</p></details>
-      <details name="faq"><summary>What will it cost?</summary><p>The price isn't set yet.</p></details>
-      <details name="faq"><summary>Where is my data stored?</summary><p>In the Mac app, on your own computer, as plain files.</p></details>
-      <details name="faq"><summary>Is there AI?</summary><p>Yes, and it's optional. It stays off until you turn it on.</p></details>
+    </section>
+  </div>
+
+  <section class="last" aria-labelledby="last-title">
+    <div class="last-view" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/art/one-tall.webp?v=537bc39048" width="1163" height="3000"><img src="/assets/art/one-wide.webp?v=537bc39048" alt="" width="3120" height="2080" loading="lazy" decoding="async"></picture><i class="eye"></i></div>
+    <div class="words">
+      <h2 id="last-title"><span>The first step</span> <span>can be small.</span></h2>
+      <p class="lead">Go for a ten-minute walk, no headphones.</p>
     </div>
   </section>
 </main>
-<footer class="site-footer wrap">
-  <p>© 2026 Echo</p>
+<footer class="site-footer">
+  <p>© 2026 Echo <span>Made by one person in the Netherlands.</span></p>
   <nav aria-label="Footer">
     <ul>
       <li><a href="/privacy/">Privacy</a></li>

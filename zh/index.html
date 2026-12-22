@@ -2,101 +2,178 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <title>两分钟，理清今天 | 回响</title>
-  <meta name="description" content="回响是一个安静的生活管理工具：清空脑子，选今天的一步，每周回看，不断档。不用搭建。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>不知道往哪走，就先走一步 | 回响</title>
+  <meta name="description" content="回响是一个 iPhone 和 Mac 应用，每天给你一件两分钟就能开始的小事，陪你走四段路：站稳、看清、试试、定下。没有账号，没有广告，写下的都是你自己的文件。">
+  <meta name="theme-color" content="#ced5e7">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://huixiang-app.github.io/zh/">
   <link rel="alternate" hreflang="en" href="https://huixiang-app.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://huixiang-app.github.io/zh/">
   <link rel="alternate" hreflang="x-default" href="https://huixiang-app.github.io/">
   <meta property="og:url" content="https://huixiang-app.github.io/zh/">
+  <meta property="og:image" content="https://huixiang-app.github.io/assets/og-zh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="一间安静的房间，墙上二十八扇圆窗，清晨的光落在地上。写着：不知道往哪走，就先走一步。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="两分钟，理清今天 | 回响">
-  <meta property="og:description" content="回响是一个安静的生活管理工具：清空脑子，选今天的一步，每周回看，不断档。不用搭建。">
+  <meta property="og:title" content="不知道往哪走，就先走一步 | 回响">
+  <meta property="og:description" content="回响是一个 iPhone 和 Mac 应用，每天给你一件两分钟就能开始的小事，陪你走四段路：站稳、看清、试试、定下。没有账号，没有广告，写下的都是你自己的文件。">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=b9f8f2e56b">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css?v=537bc39048">
+  <script type="module" src="/assets/main.js?v=537bc39048"></script>
+  <link rel="modulepreload" href="/assets/story.js?v=537bc39048">
+  <link rel="modulepreload" href="/assets/room.js?v=537bc39048">
+  <link rel="modulepreload" href="/assets/light.js?v=537bc39048">
 </head>
-<body>
+<body class="home">
 <a class="skip-link visually-hidden" href="#top">跳到正文</a>
-<header class="site-header wrap">
-  <a class="brand" href="/zh/"><svg class="mark" viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#B8382A"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#F4EFE4" stroke-width="72" stroke-linecap="square" stroke-linejoin="miter"/></svg><span>回响</span></a>
+<header class="site-header">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2F7BE0"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回响</span></a>
   <nav aria-label="主导航">
     <ul>
-      <li><a href="#four">四件小事</a></li>
-      <li><a href="#why">有什么不同</a></li>
+      <li><a href="#road">四段路</a></li>
+      <li><a href="#yours">你的文件</a></li>
       <li><a href="#faq">常见问题</a></li>
       <li class="lang-link"><a href="/" lang="en" hreflang="en">English</a></li>
     </ul>
   </nav>
 </header>
 <main>
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">开发中</p>
-      <h1 id="top" tabindex="-1">两分钟，理清今天。</h1>
-      <p class="lead">回响把生活管理收成四件小事：清空脑子，选今天的一步，每周回看，不断档。不用搭建，打开就能用。</p>
-    </div>
-    <figure class="mock" aria-hidden="true">
-      <div class="mock-card">
-        <p class="mock-kicker">今天</p>
-        <div class="mock-block">
-          <span class="mock-label">一件事</span>
-          <p class="mock-task"><span class="mock-check"></span><span>给房东回邮件</span><span class="mock-meta">2 分钟</span></p>
+  <div class="room" id="room">
+    <div class="room-track" aria-hidden="true"><div class="room-view"><picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/art/dawn-tall.webp?v=537bc39048" width="1163" height="3000"><img src="/assets/art/dawn-wide.webp?v=537bc39048" alt="" width="3120" height="2080" fetchpriority="high" decoding="async"></picture><canvas></canvas><i class="eye at-hero"></i><i class="eye at-first"></i><i class="eye at-road"></i><i class="eye at-night"></i><i class="eye at-stand"></i><i class="eye at-yours"></i><p class="caption">做完一件小事，开一扇窗。</p></div></div>
+    <section class="scene hero" aria-labelledby="top">
+      <div class="pin"><div class="words">
+        <h1 id="top" tabindex="-1"><span>不知道往哪走，</span> <span>就先走一步。</span></h1>
+        <p class="lead"><span>回响是一个 iPhone 和 Mac 应用，</span> <span>每天给你一件两分钟就能开始的小事。</span></p>
+        <div class="act"><a class="btn" href="#first" data-walk>试试第一天</a><p class="small"><span class="part">还在开发，</span><span class="part">没有公开发布。</span></p></div>
+      </div></div>
+    </section>
+    <section id="first" tabindex="-1" class="scene first" aria-labelledby="first-title">
+      <div class="pin"><div class="words">
+        <div class="say" aria-live="polite">
+          <div><h2 id="first-title"><span class="part">第一天，</span><span class="part">一件小事。</span></h2><p class="lead"><span class="part">点一下试试。</span><span class="part">三种回答，</span><span class="part">都算走过。</span></p></div>
+          <div hidden><p class="title"><span class="part">第一扇窗，</span><span class="part">开了。</span></p><p class="lead"><a href="#road" data-walk>还有二十七扇</a>，一天一扇。</p></div>
         </div>
-        <div class="mock-block">
-          <span class="mock-label">本周</span>
-          <div class="mock-bar"><span></span></div>
-          <span class="mock-count">5 步里做了 3 步</span>
-        </div>
-        <div class="mock-block">
-          <span class="mock-label">随手记</span>
-          <ul>
-            <li>预约牙医</li>
-            <li>想法：周末短途</li>
+        <div class="hand phone"><div class="screen app" data-steps="[[&quot;出门走十分钟，不带耳机&quot;,&quot;身体先动起来，脑子才跟得上。&quot;,&quot;站到门外，吸三口气再回来&quot;],[&quot;定一个今晚上床的时间，写下来&quot;,&quot;睡稳了，别的才稳得住。&quot;,&quot;今晚比昨天早十分钟放下手机&quot;],[&quot;把桌上的东西收走一半&quot;,&quot;看得见的乱少一点，心里也会松一点。&quot;,&quot;收走桌上三样东西&quot;],[&quot;起来先喝一杯水，再看手机&quot;,&quot;一天从自己手里开始，不从消息开始。&quot;,&quot;现在去喝一杯水&quot;],[&quot;写下明天最想做成的一件事&quot;,&quot;明天醒来就知道先做什么。&quot;,&quot;想好明天的第一件事，说出来就行&quot;],[&quot;白天找十五分钟晒晒太阳&quot;,&quot;光会帮你把作息拉回来。&quot;,&quot;到窗边站两分钟&quot;],[&quot;好好吃一顿饭，不看屏幕&quot;,&quot;照顾好自己，是往前走的底。&quot;,&quot;这一顿饭的头五口，不看屏幕&quot;]]" data-walked="今天走过了。" data-aside="今天先放下了。">
+          <div class="app-bar" aria-hidden="true"><svg class="mark" viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2F7BE0"/><path d="M260 764V260H764V764H404V404H620V620" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.03 2.34 2.34 0 0 0 0 3.84 2.34 2.34 0 0 1-2.33 4.03 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.03 2.34 2.34 0 0 0 0-3.84 2.34 2.34 0 0 1 2.33-4.03 2.34 2.34 0 0 0 3.32-1.91M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><svg viewBox="0 0 24 24"><path d="m21 21-4.34-4.34M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></div>
+          <p class="app-small app-day">星期一</p>
+          <svg class="app-dots" viewBox="3.4 0 81 27" aria-hidden="true"><circle cx="6.75" cy="6.75" r="3"/><circle cx="20.25" cy="6.75" r="3"/><circle cx="33.75" cy="6.75" r="3"/><circle cx="47.25" cy="6.75" r="3"/><circle cx="60.75" cy="6.75" r="3"/><circle cx="74.25" cy="6.75" r="3"/><circle cx="6.75" cy="20.25" r="3"/><circle cx="20.25" cy="20.25" r="3"/><circle cx="33.75" cy="20.25" r="3"/><circle cx="47.25" cy="20.25" r="3"/><circle cx="60.75" cy="20.25" r="3"/><circle cx="74.25" cy="20.25" r="3"/><circle class="on" cx="6.75" cy="6.75" r="3.4"/></svg>
+          <div aria-live="polite"><p class="app-title"><span class="part">出门走十分钟，</span><span class="part">不带耳机</span></p><p class="app-why"><span class="part">身体先动起来，</span><span class="part">脑子才跟得上。</span></p></div>
+          <div class="app-start">
+            <button type="button" class="app-main" data-start disabled>开始，先做两分钟</button>
+            <p><button type="button" class="app-small" data-smaller disabled>再小一点</button><button type="button" class="app-small" data-swap disabled>换一件</button></p>
+          </div>
+          <ul class="app-answers" role="list" hidden>
+            <li><button type="button" data-answer="done">做了<span></span></button></li>
+            <li><button type="button" data-answer="stuck">卡住了<span>明天帮你改小一点</span></button></li>
+            <li><button type="button" data-answer="later">先放下<span>也可以</span></button></li>
           </ul>
-        </div>
+          <p class="app-back"><button type="button" class="app-small" data-undo hidden>放回去</button></p>
+        </div></div>
+      </div></div>
+    </section>
+    <section id="road" tabindex="-1" class="scene road" aria-labelledby="road-title">
+      <div class="pin"><div class="words">
+        <h2 id="road-title" class="lead"><span class="part">四段路，</span><span class="part">二十八件小事</span></h2>
+        <ol role="list">
+          <li><h3>站稳</h3><p><span class="part">先把睡觉和走动顾好。</span></p></li>
+          <li><h3>看清</h3><p><span class="part">什么让你来劲，</span><span class="part">什么让你累。</span></p></li>
+          <li><h3>试试</h3><p><span class="part">把猜想变成一个小实验。</span></p></li>
+          <li><h3>定下</h3><p><span class="part">选一个方向，</span><span class="part">走三个月。</span></p></li>
+        </ol>
+        <p class="day" aria-hidden="true"><b></b> <span></span></p>
+        <script type="application/json" id="days">{"day":"第 {n} 天","steps":["出门走十分钟，不带耳机","定一个今晚上床的时间，写下来","把桌上的东西收走一半","起来先喝一杯水，再看手机","写下明天最想做成的一件事","白天找十五分钟晒晒太阳","好好吃一顿饭，不看屏幕","写下这周让你来劲的一个时刻","写下这周最累的一件事，为什么累","问一个朋友：你觉得我做什么的时候最来劲？","想想小时候能玩一下午的事，写下来","写下最近羡慕过的一个人，羡慕他什么","回看这一周写下的话，圈出重复的词","写一句猜想：也许我适合……","找一个在做这件事的人，问一个问题","照你的猜想，真做一个小时","把你会的一件事讲给一个人听","找三个在做这件事的人，看他们怎么开始的","做一个最小的版本，给一个人看","写下这几次试过以后，最想再来的是哪一次","写下要走这条路，最难的一步是什么","从试过的里面，挑一个走三个月","定下每周固定做它的一个时间","告诉一个人你要试三个月","做第一周要做的那一件","写下一件为了它要少做的事","写下三个月后，看到什么就算走对了","回看这一路写下的话，给自己留一句"]}</script>
+      </div></div>
+    </section>
+    <section class="scene night" aria-labelledby="night-title">
+      <div class="pin"><div class="words">
+        <h2 id="night-title"><span>停了几天，</span> <span>窗还开着。</span></h2>
+        <p class="lead"><span>这条路不记连续天数。</span> <span>哪天没来，也不留缺口。</span></p>
+      </div></div>
+    </section>
+    <section class="scene back" aria-labelledby="back-title">
+      <div class="pin"><div class="words">
+        <h2 id="back-title"><span>回来的时候，</span> <span>它只说一句：</span></h2>
+      </div></div>
+    </section>
+    <section class="scene screens" aria-labelledby="screens-title">
+      <div class="pin"><div class="words">
+        <h2 id="screens-title"><span class="part">打开，</span><span class="part">只有一件事。</span></h2>
+        <p class="lead"><span class="part">累的时候打开，</span><span class="part">也知道先做什么。</span><span class="part wide">iPhone 和 Mac 上，都是这三页。</span></p>
+        <ol role="list">
+          <li><h3>今天</h3><p><span class="part">一件事，</span><span class="part">一句为什么，</span><span class="part">一个按钮。</span><span class="part">走过一天，</span><span class="part">亮一个点。</span></p></li>
+          <li><h3>方向</h3><p><span class="part">把想试的写成一个问题，</span><span class="part">再动手试出答案。</span></p></li>
+          <li><h3>回忆</h3><p><span class="part">走过的每一步，</span><span class="part">和当时写下的原话。</span></p></li>
+        </ol>
+      </div></div>
+    </section>
+    <section id="yours" tabindex="-1" class="scene yours" aria-labelledby="yours-title">
+      <div class="pin"><div class="words">
+        <h2 id="yours-title"><span class="part">写下的，</span><span class="part">都是你的。</span></h2>
+        <p class="lead"><span class="part">日记和笔记都是普通的文本文件，</span><span class="part">放在你自己的设备上。</span><span class="part">哪天不用回响了，</span><span class="part">文件还在。</span></p>
+      </div></div>
+    </section>
+    <div class="stand-track"><div class="stand-view">
+      <div class="paper"><p class="small">2026-12-21 去了河边.md</p><p><span class="part">风很大，</span><span class="part">还是走了四十分钟。</span></p><p><span class="part">回来的路上没想出答案，</span><span class="part">只是没那么闷了。</span></p><p><span class="part">花店那边说，</span><span class="part">周六可以再去一次。</span></p></div>
+      <ul class="phones" role="list">
+        <li class="phone"><div class="screen"><img src="/assets/shots/zh-back.webp?v=537bc39048" alt="隔了几天再打开的「今天」页：「上次，你停在这里。你写的是『花店那一小时，还想再去』。」，下面一个按钮「接着走」。" width="780" height="1580" loading="lazy" decoding="async"></div></li>
+        <li class="phone"><div class="screen"><img src="/assets/shots/zh-today.webp?v=537bc39048" alt="「今天」页：一格一格走过的点，下面是今天的一件事「把你会的一件事讲给一个人听」和一个开始按钮。" width="780" height="1580" loading="lazy" decoding="async"></div></li>
+        <li class="phone"><div class="screen"><img src="/assets/shots/zh-direction.webp?v=537bc39048" alt="「方向」页：正在试的问题「花店适合我吗？」，下面是四段路和这周的事。" width="780" height="1580" loading="lazy" decoding="async"></div></li>
+        <li class="phone"><div class="screen"><img src="/assets/shots/zh-memory.webp?v=537bc39048" alt="「回忆」页：走过的点，下面按日期列着写过的话，例如「花店那一小时，还想再去」。" width="780" height="1580" loading="lazy" decoding="async"></div></li>
+      </ul>
+    </div></div>
+    <i class="melt"></i><i class="melt low"></i><i class="rim"></i><i class="rim low"></i>
+  </div>
+
+  <div class="sheet">
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">先说清楚</h2>
+      <ul role="list">
+        <li><h3>没有账号</h3><p><span class="part">打开就用，</span><span class="part">不用注册。</span></p></li>
+        <li><h3>没有统计</h3><p><span class="part">你什么时候打开、写了什么，</span><span class="part">我都看不到。</span></p></li>
+        <li><h3>没有广告</h3><p><span class="part">也不拿你写下的东西去推荐什么。</span></p></li>
+        <li><h3>AI 默认关着</h3><p><span class="part">想用时，</span><span class="part">接上你自己选的 AI 服务。</span></p></li>
+        <li><h3>健康默认不上云</h3><p><span class="part">健康记录只留在这台设备上，</span><span class="part">不进 iCloud。</span></p></li>
+        <li class="small"><span class="part">截图是应用的真实界面，</span><span class="part">里面的人和事是编的。</span></li>
+      </ul>
+    </section>
+    <section class="fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">可能不适合你</h2>
+      <ul role="list">
+        <li><span class="part">你已经有一套用得很顺的方法。</span><span class="part">留着它。</span></li>
+        <li><span class="part">你要和团队一起写文档、管项目。</span></li>
+        <li><span class="part">你现在很难受，</span><span class="part">需要有人帮。</span><span class="part">回响不是治疗，</span><span class="part">也没有真人在另一头，</span><span class="part">请先联系医生或当地的求助热线。</span></li>
+      </ul>
+    </section>
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div>
+        <details name="faq" open><summary>现在能用吗？</summary><p>还在开发，没有公开发布，开放时间也还没定。Mac 和 iPhone 版我自己每天在用。</p></details>
+        <details name="faq"><summary>只能一天做一件事吗？</summary><p>不是。一开始只给一件，是为了好开始。走顺了，在设置里换成全部功能，待办、日记、笔记、习惯、财务都在，要哪样开哪样。</p></details>
+        <details name="faq"><summary>有 Windows 和安卓版吗？</summary><p>在做，还没在真机上测完。</p></details>
+        <details name="faq"><summary>要多少钱？</summary><p>还没定。</p></details>
+        <details name="faq"><summary>四段路走完，就一定有方向吗？</summary><p>不保证。走完你会有自己的记录：试过什么，卡在哪，还想再做什么。</p></details>
+        <details name="faq"><summary>我的内容存在哪儿？</summary><p>你自己的设备上。打开 iCloud 时，也在你自己的 iCloud 里，由苹果在 Mac 和 iPhone 之间同步。我没有存你内容的服务器。</p></details>
       </div>
-      <figcaption>示意图，不是截图。</figcaption>
-    </figure>
-  </section>
-  <section id="four" class="block wrap">
-    <h2>每周只做四件小事</h2>
-    <ol class="steps" role="list">
-      <li><h3>清空脑子</h3><p>想到什么马上记下，不用先想放在哪儿。</p></li>
-      <li><h3>选今天的一步</h3><p>每天只挑一件两分钟内能开始的事。</p></li>
-      <li><h3>每周回看</h3><p>两个小问题，看清这周做成了什么、卡在哪儿。</p></li>
-      <li><h3>不断档</h3><p>把这一周发给一个你信得过的人。有人看着，更容易继续。</p></li>
-    </ol>
-  </section>
-  <section id="why" class="block wrap">
-    <h2>有什么不同</h2>
-    <ul class="cards" role="list">
-      <li><h3>不用搭建</h3><p>没有空白画布，也不用先学一套方法。结构是现成的，两分钟后你已经在用。</p></li>
-      <li><h3>文件是你的</h3><p>在 Mac 版里，你写下的内容是普通文件，存在你自己的电脑上。哪天不用回响了，它们还在。</p></li>
-      <li><h3>AI 不替你猜</h3><p>AI 可选，默认关闭。打开后，它被要求引用你自己写过的话，不去猜。</p></li>
-    </ul>
-  </section>
-  <section class="block wrap">
-    <div class="note">
-      <h2>现在到哪一步了</h2>
-      <p>回响目前是一款 Mac 应用，作者自己每天在用。给大家用的版本正在做，这一页写到的功能有些还没做完。</p>
-    </div>
-  </section>
-  <section id="faq" class="block wrap" aria-labelledby="faq-title">
-    <h2 id="faq-title">常见问题</h2>
-    <div class="faq">
-      <details name="faq"><summary>现在能用吗？</summary><p>还不能。</p></details>
-      <details name="faq"><summary>要多少钱？</summary><p>价格还没定。</p></details>
-      <details name="faq"><summary>我的内容存在哪儿？</summary><p>在 Mac 版里，存在你自己的电脑上，是普通文件。</p></details>
-      <details name="faq"><summary>有 AI 吗？</summary><p>有，可选。你不打开，它就一直关着。</p></details>
+    </section>
+  </div>
+
+  <section class="last" aria-labelledby="last-title">
+    <div class="last-view" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/art/one-tall.webp?v=537bc39048" width="1163" height="3000"><img src="/assets/art/one-wide.webp?v=537bc39048" alt="" width="3120" height="2080" loading="lazy" decoding="async"></picture><i class="eye"></i></div>
+    <div class="words">
+      <h2 id="last-title"><span>第一步，</span> <span>可以很小。</span></h2>
+      <p class="lead"><span class="part">出门走十分钟，</span><span class="part">不带耳机。</span></p>
     </div>
   </section>
 </main>
-<footer class="site-footer wrap">
-  <p>© 2026 回响</p>
+<footer class="site-footer">
+  <p>© 2026 回响 <span>一个人在荷兰做。</span></p>
   <nav aria-label="页脚">
     <ul>
       <li><a href="/zh/privacy/">隐私说明</a></li>

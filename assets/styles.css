@@ -1,553 +1,474 @@
-/* 回响落地页。配色沿用应用的「纸 · 墨 · 印」（app/globals.css）：暖纸、暖墨，只有一处印红。 */
-
+/* 官网的样式。美术方向见 ART.md：一间安静的房间，二十八扇正圆的窗。光说话，字安静。
+   字只有五档：--h1、--h2、--lead、正文、小字。颜色只有墙、墨、一种蓝；别的颜色都来自光。 */
 :root {
-  color-scheme: light dark;
-
-  --paper: oklch(0.977 0.006 85);
-  --card: oklch(0.995 0.003 85);
-  --ink: oklch(0.22 0.011 60);
-  --soft: oklch(0.36 0.012 60);
-  --muted: oklch(0.47 0.013 70);
-  --line: oklch(0.3 0.02 60 / 0.13);
-  --wash: oklch(0.95 0.022 72);
-  --wash-ink: oklch(0.4 0.06 55);
-  --seal: oklch(0.56 0.17 32);
-  --seal-strong: oklch(0.5 0.17 32);
-  --on-seal: oklch(0.985 0.01 85);
-  --error: oklch(0.5 0.19 27);
-  --error-wash: oklch(0.95 0.03 27);
-  --shadow: 0 1px 1px oklch(0.3 0.02 60 / 0.03), 0 14px 34px -20px oklch(0.3 0.02 60 / 0.25);
-
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  color-scheme: light;
+  --wall: #e3e9f3;
+  --ground: #e4e2ed; /* 房间翻走那一刻，画面最底下那截地面的颜色：下面的页接着它往下铺 */
+  --ink: #1a2027;
+  --soft: #4c5865;
+  --blue: #2766d1;
+  --shade: 34 56 96;
+  --gutter: max(clamp(1.375rem, 5.6vw, 8rem), env(safe-area-inset-left), env(safe-area-inset-right)); /* 横着拿的 iPhone：画铺到最边上，字让开刘海 */
+  --h1: clamp(2.375rem, min(5.3vw, 8.9svh), 6.5rem);
+  --h2: clamp(2.125rem, min(4.1vw, 8svh), 5rem);
+  --lead: clamp(1.0625rem, min(1.45vw, 2.5svh), 1.5rem);
+  --section: clamp(7rem, 15vw, 14rem);
+  --lines: 2.44; /* 首屏大标题一共多高：几个 --h1 */
 }
+:root:lang(en) { --h1: clamp(2.25rem, min(4.1vw, 7.6svh), 5.5rem); --h2: clamp(2rem, min(3.6vw, 7svh), 4.5rem); --lines: 2.1; }
+@view-transition { navigation: auto; }
 
-/* 深色：墨色的纸。不用 light-dark()，旧一点的浏览器也能跟着系统切换。 */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: oklch(0.172 0.005 60);
-    --card: oklch(0.205 0.006 60);
-    --ink: oklch(0.93 0.008 85);
-    --soft: oklch(0.82 0.008 85);
-    --muted: oklch(0.72 0.011 80);
-    --line: oklch(1 0 0 / 0.11);
-    --wash: oklch(0.27 0.022 70);
-    --wash-ink: oklch(0.87 0.045 78);
-    --seal: oklch(0.56 0.17 32);
-    --seal-strong: oklch(0.5 0.17 32);
-    --on-seal: oklch(0.985 0.01 85);
-    --error: oklch(0.78 0.13 27);
-    --error-wash: oklch(0.3 0.06 27);
-    --shadow: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 18px 44px -22px oklch(0 0 0 / 0.65);
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
+*, ::before, ::after { box-sizing: border-box; }
+/* 翻过头时露出来的边和房间连成一片：上面是清晨的墙，到了结尾是那间房的地面 */
+html:has(.home) { background: #ced5e7; }
+html.end { background: #d3cbdf; }
+html { font-size: clamp(100%, 50% + 0.55vw, 125%); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--wall);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font: 400 1.0625rem/1.7 system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
+  text-autospace: normal;
 }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+svg { display: block; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; } /* 走到了的那一段：焦点在，圈不画 */
+[hidden] { display: none !important; }
+.visually-hidden:not(:focus):not(:active) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; z-index: 9; top: 0.75rem; left: 0.75rem; padding: 0.5rem 1rem; background: var(--wall); }
 
-h1,
-h2,
-h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-/* 中文标题用宋体；没有宋体的系统退回黑体，不落到点阵宋体上。 */
-:lang(zh) :is(h1, h2, h3, .brand, .mock-kicker) {
-  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-}
-
-h1 {
-  font-size: clamp(2.25rem, 1.35rem + 3.8vw, 4rem);
-  letter-spacing: -0.01em;
-}
-
-h2 {
-  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem);
-}
-
-h3 {
-  font-size: 1.1875rem;
-}
-
-p {
-  margin: 0;
-  text-wrap: pretty;
-}
-
-a {
-  color: inherit;
-}
-
-[id] {
-  scroll-margin-block-start: 1.5rem;
-}
-
-:where(a:any-link, summary):focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.wrap {
-  inline-size: min(100% - 2.5rem, 70rem);
-  margin-inline: auto;
-}
-
-/* 视觉上隐藏，读屏仍能读到；获得焦点时（跳转链接）重新显示。 */
-.visually-hidden:where(:not(:focus-within, :active)) {
-  position: absolute !important;
-  clip-path: inset(50%) !important;
-  overflow: hidden !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: -1px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  white-space: nowrap !important;
-}
-
-.skip-link {
-  position: fixed;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 0.75rem;
-  z-index: 10;
-  padding: 0.6rem 1rem;
-  border-radius: 0.5rem;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* ---------- 页头、页脚 ---------- */
-
-.site-header,
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-}
-
-.site-header {
-  padding-block: 1.25rem;
-}
-
-.site-footer {
-  padding-block: 2rem;
-  border-block-start: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.mark {
-  display: block;
-  flex: none;
-}
-
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-nav a {
-  display: inline-block;
-  padding-block: 0.6rem;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-/* 窄屏的页头只留换语言；页内的三个跳转在一屏长的页面上用处不大，却要占两行。 */
-@media (max-width: 40rem) {
-  .site-header nav li:not(.lang-link) {
-    display: none;
-  }
-}
-
-/* ---------- 首屏 ---------- */
-
-.hero {
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem);
-}
-
-@media (min-width: 62rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  }
-}
-
-.eyebrow {
-  display: inline-block;
-  margin-block-end: 1.25rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  background: var(--wash);
-  color: var(--wash-ink);
-  font-size: 0.875rem;
-}
-
-.lead {
-  max-inline-size: 34em;
-  margin-block: 1.25rem 2rem;
-  color: var(--soft);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
-}
-
-/* ---------- 名单入口 ---------- */
-
-.join {
-  display: grid;
-  gap: 1.25rem;
-  max-inline-size: 30rem;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.hint {
-  font-size: 1rem;
-  color: var(--soft);
-}
-
-.preview {
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.6rem;
-  background: var(--wash);
-  color: var(--wash-ink);
-  font-size: 0.9375rem;
-}
+h1, h2, .title, .road h3 { font-weight: 600; letter-spacing: -0.034em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: var(--h1); }
+h2, .title, .road h3 { font-size: var(--h2); }
+h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
+:lang(zh) :is(h1, h2, .title, .road h3) { font-weight: 500; letter-spacing: -0.005em; line-height: 1.22; }
+:is(h1, h2) > span:not(.part) { display: block; }
+.lead { font-size: var(--lead); line-height: 1.6; color: var(--soft); }
+:is(.lead, .scene li p, .promise p, .fit li, .paper p) { text-wrap: balance; }
+.lead > span:not(.part) { display: block; }
+.part { display: inline-block; }
+:lang(en) .wide { display: block; }
+.small { font-size: 0.875rem; line-height: 1.65; color: var(--soft); }
+.small a { white-space: nowrap; }
+:lang(en) .small { text-wrap: pretty; }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 3rem;
-  padding: 0.7rem 1.4rem;
-  border: 1px solid transparent;
-  border-radius: 0.6rem;
-  background: var(--seal);
-  color: var(--on-seal);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.375rem; padding: 0 1.875rem; border-radius: 99px;
+  background: var(--blue); color: #fff; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, opacity 0.3s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.btn:focus-visible { border-radius: 99px; }
+.btn:active { transform: scale(0.98); }
+@media (hover: hover) { .btn:hover { background: #1f58b8; } }
+
+/* ── 页头 ── */
+.site-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: clamp(0.75rem, 2.6svh, 1.75rem) var(--gutter); font-size: 0.9375rem; color: var(--soft); }
+.brand { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; color: var(--ink); font-size: 1.0625rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+@media (hover: hover) { nav a:hover { color: var(--ink); } }
+@media (max-width: 52rem) { .site-header li:not(.lang-link) { display: none; } }
+.home .site-header { position: absolute; inset: 0 0 auto; }
+@media (scripting: enabled) {
+  .home .site-header {
+    position: fixed; transition: padding 0.3s, color 0.4s;
+    .brand { transition: color 0.4s; }
+    :is(.brand, nav) { opacity: var(--lit, 1); }
+    &:focus-within :is(.brand, nav) { opacity: 1; }
+    &.away:not(:focus-within) { pointer-events: none; }
+    &.slim { padding-block: 0.625rem; }
+    &.blank { visibility: hidden; }
+    &.dark { color: #cbd8ea; .brand { color: #fff; } nav a:hover { color: #fff; } }
+  }
+  /* 房间画不出来、换成静止的图时，墙上的字跟着页面走，页头也跟着走 */
+  .home:has(.room.still) .site-header { position: absolute; }
 }
 
-.btn:hover {
-  background: var(--seal-strong);
+/* ── 房间 ──
+   --u 是两扇窗的间距，--floor 是墙脚线，--x 是第四列窗，--side-width 是窗左边留给字的宽：字和窗用同一套尺。
+   几个 .eye 是人站的地方，story.js 量它们，画面照着来。先写不靠脚本的样子：一张静止的图，下面是普通的几段字、几台手机、一张纸。 */
+.room, .last { --u: min(6.65vw, 10.8svh); --floor: 70svh; --x: 70vw; --side: 1; --top: calc(var(--floor) - 4.51 * var(--u)); --side-width: calc(var(--x) - 3.36 * var(--u) - var(--gutter) - 1rem); }
+.room {
+  --pw: min(35svh, 21.6vw); /* 立着的手机多宽 */
+  --base: 84svh; /* 它的底边 */
+  --hand: min(46svh, 30vw); /* 第一天拿在手里的那台 */
+  --near: min((95vw - 2 * var(--gutter) - var(--hand)) / 6.72, 11.6svh); /* 第一天的窗距：二十八扇都在画面里 */
+  position: relative; overflow-x: clip;
 }
+.room-track { position: absolute; inset: 0; }
+.room-view { position: relative; height: 100svh; overflow: hidden; background: #ced5e7; }
+:is(.room-view, .last-view) canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 静止的图宽 24 扇窗距、高 16 扇：第四列窗在 16 处，墙脚线在 11 处 */
+:is(.room-view, .last-view) img { position: absolute; max-width: none; width: calc(24 * var(--u)); height: calc(16 * var(--u)); left: calc(var(--x) - 16 * var(--u)); top: calc(var(--floor) - 11 * var(--u)); }
+.room-view :is(canvas, .caption) { display: none; }
+.eye { position: absolute; top: 0; left: var(--x); width: var(--u); height: var(--floor); visibility: hidden; }
+.eye.at-first { --u: var(--near); --x: calc(100vw - var(--gutter) - 3.36 * var(--u)); --floor: calc(100svh - 1.75 * var(--u)); }
+/* 手机跟前：人站在窗的右边（--walk），最后一列窗刚好退到画面外，光从那边过来 */
+.eye:is(.at-stand, .at-yours) { --walk: 1; --u: calc(var(--pw) * 1.06); --x: calc(-1vw - 3.36 * var(--u) - var(--step, 0px)); --floor: calc(var(--base) - 0.37 * var(--pw)); }
+.eye.at-yours { --step: calc(0.68 * var(--pw)); }
+.caption { position: absolute; top: 0; left: 0; margin-top: -0.8em; font-size: 1.0625rem; line-height: 1.4; white-space: pre; color: var(--soft); opacity: 0; } /* 脚本摆好位置才露出来 */
+@keyframes arrive { from { opacity: 0; } }
 
-.join .btn {
-  inline-size: 100%;
-}
+.scene { position: relative; z-index: 2; padding: calc(var(--section) * 0.6) var(--gutter) 0; }
+.scene.hero { min-height: 100svh; padding-top: var(--top); }
+.words { max-width: 46rem; }
+.hero .words { max-width: min(var(--side-width), max(36rem, 7.4 * var(--h1))); }
+.words > * + * { margin-top: clamp(0.75rem, 2.2svh, 1.5rem); }
+.words > .act { margin-top: clamp(1.25rem, 4svh, 2.5rem); }
+.act { display: grid; justify-items: start; gap: 0.875rem; }
+.road h2 { font-weight: 500; letter-spacing: 0; line-height: 1.6; font-size: var(--lead); color: var(--ink); }
+.road h3 { white-space: nowrap; }
+.scene li + li { margin-top: 1rem; }
+.scene li p { color: var(--soft); }
+.screens h3 { font-size: clamp(1.25rem, min(2vw, 3.4svh), 2rem); font-weight: 500; line-height: 1.4; }
+.day { display: none; }
+/* 没有脚本时按 DOM 的顺序往下排，手机插在「打开，只有一件事」和「都是你的」中间 */
+.room { display: flex; flex-direction: column; }
+:is(.stand-track, .stand-view) { display: contents; }
+.phones { --pw: min(35svh, (100vw - 2 * var(--gutter) - 7.5rem) / 4); order: 1; display: flex; flex-wrap: wrap; gap: 3rem 2.5rem; padding: 3.5rem var(--gutter) 0; li { width: var(--pw); } }
+.scene.yours { order: 2; }
+.paper { order: 3; margin: 3rem var(--gutter) 0; width: min(22rem, 100% - 2 * var(--gutter)); }
 
-@media (pointer: coarse) {
-  .btn {
-    min-block-size: 3.25rem;
+/* ── 手机 ── 照 iPhone 画：一圈钛边，左边被窗那头的光擦亮，里面是黑边和屏幕 */
+.phone { padding: calc(var(--pw) * 0.0115); border-radius: calc(var(--pw) * 0.165); background: linear-gradient(90deg, #fff, #e6edf5 1.2%, #aab6c5 3%, #76849a 50%, #5d6b80 97.5%, #8a98ab 99%, #aebaca); box-shadow: inset 0 1px 1px #fff, 0 0 1px rgb(var(--shade) / 0.5); }
+.screen { position: relative; overflow: hidden; border: calc(var(--pw) * 0.0235) solid #07090c; border-radius: calc(var(--pw) * 0.154); background: #f6f6f4; }
+.screen::before { content: ''; position: absolute; top: calc(var(--pw) * 0.031); left: 50%; translate: -50%; width: 31.5%; height: calc(var(--pw) * 0.085); border-radius: 99px; background: #07090c; }
+.phones .screen { padding-top: calc(var(--pw) * 0.123); }
+.phones img { width: 100%; }
+
+/* 第一天，拿在手里的应用。照应用的「今天」页：--pt 是应用里的一个点 */
+.hand { --pw: var(--hand); --pt: calc(var(--pw) * 0.93 / 390); width: var(--pw); aspect-ratio: 1 / 2.077; box-shadow: inset 0 1px 1px #fff, 0 0 1px rgb(var(--shade) / 0.5), 0 calc(var(--pw) * 0.06) calc(var(--pw) * 0.24) rgb(var(--shade) / 0.2); }
+.app { height: 100%; padding: calc(52 * var(--pt)) calc(28 * var(--pt)) 0; color: #33393d; font-size: calc(17 * var(--pt)); line-height: 1.5; }
+.app-bar { display: flex; align-items: center; gap: calc(16 * var(--pt)); height: calc(54 * var(--pt)); margin-inline: calc(-12 * var(--pt)); }
+.app-bar .mark { width: calc(26 * var(--pt)); height: auto; margin-right: auto; }
+.app-bar svg:not(.mark) { width: calc(20 * var(--pt)); fill: none; stroke: #646b70; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-small { font-size: calc(15 * var(--pt)); color: #646b70; }
+.app-day { margin-top: calc(26 * var(--pt)); }
+.app-dots { width: calc(130 * var(--pt)); margin-top: calc(24 * var(--pt)); fill: none; stroke: rgb(51 57 61 / 0.32); stroke-width: 0.6; }
+.app-dots .on { fill: #3674aa; stroke: none; transform: scale(0); transform-origin: 6.75px 6.75px; }
+.app-title { margin-top: calc(28 * var(--pt)); font-size: calc(32 * var(--pt)); font-weight: 300; line-height: 1.25; text-wrap: balance; }
+:lang(en) .app-title { letter-spacing: -0.03em; }
+.app-why { margin-top: calc(12 * var(--pt)); color: #646b70; text-wrap: balance; }
+.app-start { margin-top: calc(30 * var(--pt)); text-align: center; p { display: flex; justify-content: center; gap: calc(16 * var(--pt)); margin-top: calc(8 * var(--pt)); } p button { min-height: calc(44 * var(--pt)); padding-inline: calc(8 * var(--pt)); } }
+.app-main { width: 100%; min-height: calc(56 * var(--pt)); border-radius: 99px; background: #3674aa; color: #fff; font-weight: 500; text-align: center; transition: background-color 0.2s, transform 0.2s; }
+.app-main:active { transform: scale(0.98); }
+.app-main:focus-visible { border-radius: 99px; }
+.app-answers { margin-top: calc(30 * var(--pt)); border-block: 1px solid #dfdfdc; }
+.app-answers li + li { margin: 0; border-top: 1px solid #dfdfdc; }
+.app-answers button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75em; width: 100%; min-height: calc(56 * var(--pt)); }
+.app-answers span { font-size: calc(15 * var(--pt)); color: #646b70; }
+/* 选中的那一行，点在左边页边上：字守左边线，后面那半句守右边线 */
+.app-answers button::before { content: ''; position: absolute; top: calc(50% - 3 * var(--pt)); left: calc(-16 * var(--pt)); width: calc(6 * var(--pt)); height: calc(6 * var(--pt)); border-radius: 50%; background: #3674aa; opacity: 0; transition: opacity 0.15s; }
+.app-answers [aria-pressed='true']::before { opacity: 1; }
+.app-back button { min-height: calc(44 * var(--pt)); margin-top: calc(10 * var(--pt)); }
+.app:not(.walked) .app-back { display: none; }
+.app.walked { .app-dots .on { transform: none; transition: transform 1s cubic-bezier(0.2, 0.9, 0.2, 1); } }
+@media (hover: hover) { .app-main:enabled:hover { background: #2d659a; } .app-answers button:hover { color: #000; background: linear-gradient(90deg, transparent, rgb(51 57 61 / 0.05), transparent); } }
+
+/* 一张纸：文件里写着什么，上面就是什么 */
+.paper { --pad: 1.9em; padding: var(--pad) var(--pad) calc(var(--pad) * 1.6); background: linear-gradient(100deg, #fffefb, #f3f5f8); box-shadow: inset 1px 1px 0 #fff, 0 0 1px rgb(var(--shade) / 0.6); line-height: 1.7; }
+.paper p + p { margin-top: 0.9em; }
+.paper .small { margin-bottom: 1.5em; font-size: 0.875em; }
+
+/* 有脚本、画得出来：房间停在原地，字一段一段换。
+   --in 是走到这一段要翻多远，--stay 是停多久；.pin 没有高度，停在屏幕顶上，字写在它下面的 --top 处 */
+@media (scripting: enabled) {
+  .room:not(.still) {
+    --stand-top: 13svh;
+    display: block;
+    .room-view { position: sticky; top: 0; height: 100lvh; }
+    .room-view :is(canvas, .caption) { display: block; }
+    .room-view img { animation: arrive 0.6s 0.5s backwards; }
+    canvas { opacity: 0; transition: opacity 0.35s; }
+    &.live canvas { opacity: 1; }
+    .scene { min-height: 0; padding: var(--in, 0px) var(--gutter) 0; scroll-margin-top: calc(-1 * var(--in, 0px) - 13svh); }
+    .scene::after { content: ''; display: block; height: var(--stay, 0px); }
+    .pin { position: sticky; top: 0; height: 0; }
+    /* 每块字自己成一层。画在吸顶的 .pin 里，边滚边换的字 Safari 会漏画：窗开到第九扇了，字还停在第二天 */
+    .words { position: absolute; top: var(--top); left: 0; width: 100%; will-change: opacity; }
+    /* 字伸到了下一段的地盘上，所以每一段自己不接鼠标，只有正在墙上的字和按钮接 */
+    .scene { pointer-events: none; }
+    :is(.words:is(:not(.away), :focus-within) > *, .hand) { pointer-events: auto; }
+    :is(.words, .say):focus-within { opacity: 1 !important; }
+
+    .scene.hero { --stay: 26svh; }
+    .scene.first {
+      --in: 68svh; --stay: 62svh;
+      z-index: 11; /* 手机离人最近：往上走的时候从页头前面过去 */
+      .words { top: 0; max-width: none; height: 100svh; }
+      .hand { position: absolute; left: 0; top: 17svh; margin: 0; }
+      .say { position: absolute; right: 0; bottom: calc(6.7 * var(--near)); margin: 0; width: calc(6.72 * var(--near)); }
+      .say .lead { margin-top: 0.5rem; }
+      .say > div:last-child { animation: arrive 0.8s 0.5s backwards; }
+      .say a { padding-block: 0.625rem; } /* 手指好点；字的位置不变 */
+    }
+    /* 四段路：四行大字，和四排窗在同一格 */
+    .scene.road {
+      --in: 70svh; --stay: 208svh;
+      .words { top: calc(var(--floor) - 4.65 * var(--u)); max-width: none; width: calc(var(--x) - var(--gutter)); }
+      h2 { position: absolute; bottom: 100%; margin-bottom: 0.5rem; }
+      ol { margin: 0; }
+      li { display: flex; align-items: center; gap: 0.25rem 1.5rem; width: var(--side-width); height: var(--u); margin: 0; color: rgb(var(--shade) / 0.6); transition: color 0.5s; }
+      h3 { font-size: min(var(--h2), 0.58 * var(--u)); }
+      li p { font-size: var(--lead); line-height: 1.45; color: inherit; opacity: 0; transition: opacity 0.5s, color 0.5s; }
+      li.past { color: rgb(var(--shade) / 0.8); }
+      li.now { color: var(--ink); p { opacity: 1; color: var(--soft); } }
+      /* 走到哪天，窗下面写哪件事 */
+      .day { display: block; position: absolute; top: calc(4.28 * var(--u)); left: calc(var(--x) - 3.36 * var(--u) - var(--gutter)); translate: 0 -50%; width: calc(6.72 * var(--u)); margin: 0; font-size: var(--lead); line-height: 1.35; text-wrap: balance; font-variant-numeric: tabular-nums; }
+      .day b { margin-right: 0.75em; font-weight: 400; color: var(--soft); }
+    }
+    .scene.night { --in: 78svh; --stay: 54svh; }
+    &.dark { .scene.night { h2 { color: #fff; } .lead { color: #cbd8ea; } } .caption { color: #a9bbd3; } }
+    /* 天亮了，手机把那句话说完 */
+    .scene.back { --in: 105svh; --stay: 50svh; }
+    :is(.scene.back, .scene.screens, .scene.yours) .words { top: var(--stand-top); max-width: calc(50vw + 2rem - var(--gutter)); }
+    .scene.screens {
+      --in: 18svh; --stay: 166svh;
+      ol { margin-top: clamp(1.5rem, 5svh, 3.5rem); }
+      li { min-height: clamp(4rem, 9.4svh, 6.5rem); margin: 0; color: rgb(var(--shade) / 0.62); transition: color 0.4s; }
+      li p { color: inherit; opacity: 0; transition: opacity 0.4s; }
+      li.now { color: var(--ink); p { opacity: 1; color: var(--soft); } }
+    }
+    .scene.yours { --in: 60svh; --stay: 44svh; .pin { height: 100lvh; } }
+    &.on-window { cursor: pointer; }
+
+    /* 立在地上的手机和纸：这里摆的是人站在它们跟前时的样子，走动由脚本换算 */
+    .stand-track { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    &:not(.near) .stand-track { display: none; }
+    .stand-view { display: block; position: sticky; top: 0; height: 100lvh; overflow: hidden; }
+    :is(.phones, .paper) { position: absolute; margin: 0; visibility: hidden; transform-origin: 0 100%; will-change: transform; }
+    .phones { --pw: inherit; display: grid; padding: 0; width: var(--pw); left: min(94vw - var(--gutter) - var(--pw), 50vw + 40svh); top: calc(var(--base) - 2.077 * var(--pw)); }
+    .phones li { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity 0s 0.16s; &.on { z-index: 1; opacity: 1; transition: opacity 0.16s; } } /* 换页签是一下就换的，化得久了两屏的字糊在一起 */
+    .paper { width: calc(0.95 * var(--pw)); min-height: calc(1.16 * var(--pw)); left: calc(min(94vw - var(--gutter) - var(--pw), 50vw + 40svh) + 0.32 * var(--pw)); bottom: calc(100lvh - var(--base) + 1.2svh); font-size: calc(var(--pw) * 0.0515); }
+    /* 房间翻走之前，地面慢慢化进下面那一页 */
+    &::after { content: ''; position: absolute; inset: auto 0 0; height: 38svh; background: linear-gradient(transparent, var(--ground)); pointer-events: none; }
   }
 }
 
-.fine {
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-/* ---------- 示意卡片 ---------- */
-
-.mock {
-  justify-self: center;
-  inline-size: min(100%, 24rem);
-  margin: 0;
-}
-
-.mock-card {
-  display: grid;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  rotate: -1deg;
-}
-
-.mock-kicker {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.mock-label {
-  display: block;
-  margin-block-end: 0.4rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.mock-task {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 0.85rem;
-  border-radius: 0.75rem;
-  background: var(--wash);
-  color: var(--wash-ink);
-  font-weight: 600;
-}
-
-.mock-check {
-  flex: none;
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-}
-
-.mock-meta {
-  margin-inline-start: auto;
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.mock-bar {
-  overflow: hidden;
-  block-size: 0.5rem;
-  border-radius: 999px;
-  background: var(--line);
-}
-
-.mock-bar span {
-  display: block;
-  inline-size: 60%;
-  block-size: 100%;
-  border-radius: inherit;
-  background: var(--seal);
-}
-
-.mock-count {
-  display: block;
-  margin-block-start: 0.4rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.mock ul {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mock li {
-  padding: 0.5rem 0.75rem;
-  border: 1px dashed var(--line);
-  border-radius: 0.6rem;
-  font-size: 0.9375rem;
-}
-
-.mock figcaption {
-  margin-block-start: 1rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  text-align: center;
-}
-
-/* ---------- 正文各段 ---------- */
-
-.block {
-  padding-block: clamp(2.25rem, 5vw, 4rem);
-}
-
-.block > h2 {
-  margin-block-end: clamp(1.25rem, 3vw, 2rem);
-}
-
-.steps,
-.cards {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.steps {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  counter-reset: step;
-}
-
-.steps li {
-  padding-block-start: 1rem;
-  border-block-start: 2px solid var(--ink);
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  display: block;
-  margin-block-end: 0.35rem;
-  color: var(--seal);
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  line-height: 1.2;
-}
-
-.cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-}
-
-.cards li {
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.steps h3,
-.cards h3 {
-  margin-block-end: 0.45rem;
-}
-
-.steps p,
-.cards p,
-details p {
-  color: var(--soft);
-  font-size: 1rem;
-}
-
-.note {
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  border-radius: 1rem;
-  background: var(--wash);
-  color: var(--wash-ink);
-}
-
-.note h2 {
-  margin-block-end: 0.75rem;
-}
-
-.note p {
-  max-inline-size: 60ch;
-}
-
-.faq {
-  display: grid;
-  gap: 0.5rem;
-  max-inline-size: 44rem;
-}
-
-details {
-  padding-inline: 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--card);
-}
-
-summary {
-  padding-block: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-details p {
-  padding-block-end: 1rem;
-}
-
-.cta {
-  text-align: center;
-}
-
-.cta h2 {
-  margin-block-end: 1.25rem;
-}
-
-/* ---------- 隐私说明 ---------- */
-
-.prose {
-  max-inline-size: 44rem;
-  padding-block: clamp(2rem, 5vw, 4rem);
-}
-
-.prose h2 {
-  margin-block: 2rem 0.5rem;
-  font-size: 1.25rem;
-}
-
-.prose p {
-  max-inline-size: 65ch;
-  margin-block-end: 0.75rem;
-}
-
-.prose .updated {
-  margin-block-start: 0.5rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.prose .draft {
-  padding: 0.75rem 1rem;
-  border-radius: 0.6rem;
-  background: var(--error-wash);
-  color: var(--error);
-  font-weight: 600;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+/* iPhone 的 Safari 拿贴在屏幕上下边的颜色去涂状态栏和工具栏。所以上下各贴一条细边，颜色跟着画面走（story.js）；
+   画面快到边上时，也慢慢化成同一种颜色：从顶到底，整块屏幕是一间房。这里写的是刚打开那一刻的颜色 */
+:is(.rim, .melt) { display: none; }
+@supports (-webkit-touch-callout: none) {
+  @media (scripting: enabled) {
+    .room:not(.still) > :is(.rim, .melt) {
+      display: block; position: fixed; inset: 0 0 auto; pointer-events: none; background-color: #ced5e7;
+      &.low { inset: auto 0 0; background-color: #b9c3de; }
+      &.rim { z-index: 99; height: 8px; }
+      &.melt { z-index: 0; height: 4rem; mask-image: linear-gradient(#000 8px, transparent); }
+      &.melt.low { mask-image: linear-gradient(transparent, #000 calc(100% - 8px)); }
+      @media (orientation: landscape) { &.low { display: none; } } /* 横着拿，底边没有工具栏 */
+    }
   }
+}
 
-  .btn,
-  nav a {
-    transition:
-      background-color 150ms,
-      color 150ms,
-      border-color 150ms;
+/* ── 说明 ── 左边题目，右边一行一条；只有细线 */
+.sheet { position: relative; z-index: 3; padding-bottom: var(--section); background: var(--wall); }
+@media (scripting: enabled) { .room:not(.still) + .sheet { background: linear-gradient(var(--ground), var(--wall) 70svh); } }
+.sheet section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(3rem, 8vw, 9rem); padding: var(--section) var(--gutter) 0; }
+.sheet section + section { padding-top: calc(var(--section) * 0.72); }
+.sheet h2 { line-height: 1.1; }
+.sheet :is(li, details) { border-top: 1px solid rgb(var(--shade) / 0.24); }
+.sheet :is(li, details):last-child { border-bottom: 1px solid rgb(var(--shade) / 0.24); }
+.sheet li { padding: 1.125rem 0; }
+.promise li:not(.small) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 0.125rem 1.5rem; }
+.promise h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.6; }
+.promise p { color: var(--soft); }
+.fit li { font-size: 1.125rem; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.125rem 0; font-size: 1.125rem; font-weight: 500; cursor: pointer; list-style: none; scroll-margin-block: 1.5rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 0.875rem; height: 0.875rem; background: linear-gradient(var(--blue), var(--blue)) center / 100% 1.5px no-repeat, linear-gradient(var(--blue), var(--blue)) center / 1.5px 100% no-repeat; transition: background-size 0.25s; }
+[open] > summary::after { background-size: 100% 1.5px, 1.5px 0; }
+details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
+
+/* ── 结尾：回到那间房，只开一扇窗 ── */
+.last { position: relative; min-height: 100svh; padding: var(--top) var(--gutter) 6.5rem; }
+.last-view { position: absolute; inset: 0; overflow: hidden; background: #d9d6e2; mask-image: linear-gradient(transparent, #000 26svh); }
+.last-view canvas { opacity: 0; transition: opacity 0.35s; }
+.last.live .last-view canvas { opacity: 1; }
+.last .words { position: relative; z-index: 1; max-width: min(var(--side-width), max(36rem, 7.4 * var(--h1))); }
+.last h2 { font-size: var(--h1); }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: 1.5rem var(--gutter); font-size: 0.875rem; color: var(--soft); }
+.site-footer p span { margin-left: 1.5rem; }
+/* 首页的页脚写在最后那间房的地面上 */
+.home { position: relative; }
+.home .site-footer { position: absolute; z-index: 1; inset: auto 0 0; color: #3f4a57; }
+
+/* ── 内页：隐私、条款、创始版 ── */
+.prose { max-width: calc(44rem + 2 * var(--gutter)); padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) var(--section); }
+.prose h2 { margin-top: 3rem; font-size: 1.25rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+.prose p { margin-top: 0.75rem; }
+.prose :is(.updated, .draft) { color: var(--soft); }
+.offer-page > section { padding: clamp(3rem, 8vw, 7rem) var(--gutter) 0; }
+.offer-page h1 { margin-top: 0.5rem; }
+.offer-page .lead { max-width: 40rem; margin-top: 1.25rem; }
+.offer-page h2 + div { margin-top: 1.5rem; }
+.plain { max-width: 44rem; }
+.offer { margin-top: 2.5rem; }
+.price-figure { font-size: var(--h1); font-weight: 500; line-height: 1.1; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
+.cards p, .plain { margin-top: 0.375rem; color: var(--soft); }
+.plain li { margin-top: 1rem; }
+
+/* 横着拿的手机：手里的应用只留要点的那几行 */
+@media (max-height: 30rem) and (min-aspect-ratio: 9/10) {
+  :root { --h1: 1.75rem; --h2: 1.625rem; --lead: 1rem; }
+  :root:lang(en) { --h1: 1.5rem; --h2: 1.5rem; }
+  .room, .last { --u: min(6.65vw, 12svh); --floor: 78svh; --top: 4.25rem; }
+  .room { --pw: 36svh; --base: 90svh; --hand: 20rem; --near: min((95vw - 2 * var(--gutter) - var(--hand)) / 6.72, 10svh); }
+  .room:not(.still) { --stand-top: 3.75rem; }
+  :is(.caption, .road h2) { display: none !important; }
+  .words > * + * { margin-top: 0.75rem; }
+  .words > .act { margin-top: 1.25rem; grid-template-columns: auto 1fr; align-items: center; gap: 1.25rem; .small { line-height: 1.4; text-wrap: balance; } }
+  .home .site-footer { padding-block: 0.5rem; }
+  .hand { --pt: 0.0555rem; aspect-ratio: auto; height: 100svh; }
+  .screen.app::before, .app-bar, .app-day, .app-dots, .app:not(.walked) .app-why { display: none; }
+  .app { padding-top: 1rem; }
+  .app-title { margin-top: 0; font-size: 1.375rem; }
+  :is(.app-start, .app-answers) { margin-top: 0.75rem; }
+  .room:not(.still) .scene.road .day { font-size: 0.8125rem; line-height: 1.25; }
+  .room:not(.still) .scene.road li p { font-size: 0.9375rem; }
+  .room:not(.still) .scene.first .say .lead { margin-top: 0; font-size: 0.9375rem; line-height: 1.4; }
+}
+/* 横着拿，上面还压着工具栏：只剩不到三百像素高。第一天那句话放到手机和窗的中间 */
+@media (max-height: 21rem) and (min-aspect-ratio: 9/10) {
+  .room { --hand: min(20rem, 37vw); --top: 3.5rem; }
+  .hero { .words > .act { margin-top: 0.75rem; } .btn { min-height: 2.75rem; } .small { display: none; } } /* 按钮已经站到地面上，旁边是光斑，放不下字了 */
+  .home .site-header.slim { padding-block: 0; }
+  .app { padding: 0.75rem 1.125rem 0; }
+  .app-title { font-size: 1.125rem; font-weight: 400; }
+  .app-main { min-height: 2.75rem; font-size: 0.875rem; }
+  .app-answers { button { min-height: 2.625rem; white-space: nowrap; } span { font-size: 0.75rem; line-height: 1.25; white-space: normal; text-align: right; } }
+  .room:not(.still) {
+    .scene.first .say { left: calc(var(--hand) + 1.25rem); right: calc(6.72 * var(--near) + 1.25rem); bottom: calc(1.75 * var(--near)); width: auto; height: calc(5.3 * var(--near)); display: grid; align-content: center; }
+    .scene.road .day { top: calc(4.3 * var(--u)); font-size: 0.75rem; line-height: 1.15; }
+    .scene.yours .words { max-width: calc(50vw - var(--gutter)); }
   }
+}
+
+/* ── 竖屏：字在窗的上面 ── */
+@media (max-aspect-ratio: 9/10) {
+  :root { --h1: clamp(2.125rem, min(10.4vw, 5.8svh), 5.5rem); --h2: clamp(1.875rem, min(8.4vw, 5svh), 4.25rem); --lead: clamp(1rem, 4.2vw, 1.375rem); }
+  :root:lang(en) { --h1: clamp(1.875rem, min(8.9vw, 5.6svh), 4.75rem); --h2: clamp(1.75rem, min(7.6vw, 4.7svh), 4rem); }
+  /* 墙脚线放在：首屏那段字、二十八扇窗、一截地面都刚好装下的地方 */
+  .room, .last { --u: calc(100vw / 7.75); --x: 50vw; --side: -1; --top: 5rem; --text: calc(11.75rem + var(--lines) * var(--h1) + 3.2 * var(--lead)); --floor: clamp(78svh, 4.51 * var(--u) + var(--text), 91svh); }
+  .room { --base: 93svh; --pw: min(66vw, (var(--base) - 14.1rem - 1.2 * var(--h2)) / 2.077); }
+  .last { --depth: max(12.75rem, 2.1 * var(--u) + 5.5rem); --floor: calc(100% - var(--depth)); padding-bottom: calc(4.51 * var(--u) + 1rem + var(--depth)); }
+  :is(.room-view, .last-view) img { width: 100%; height: calc(20 * var(--u)); left: 0; top: calc(var(--floor) - 15 * var(--u)); }
+  .hero .words { max-width: none; }
+  .words > * + * { margin-top: 0.75rem; }
+  .words > .act { margin-top: 1.25rem; }
+  .caption { width: calc(6.72 * var(--u)); font-size: 0.875rem; line-height: 1.3; white-space: pre-wrap; text-wrap: balance; }
+
+  /* 第一天：上面是窗，下面是应用，像一张纸从底下升上来，按钮在拇指够得到的地方 */
+  .hand { --pw: 100%; --pt: 0.0625rem; width: auto; aspect-ratio: auto; padding: 0; background: none; border-radius: 1.75rem 1.75rem 0 0; box-shadow: 0 0 0 1px rgb(var(--shade) / 0.06), 0 -0.5rem 2.5rem rgb(var(--shade) / 0.16); }
+  .screen.app::before, .app-bar, .app-dots, .app-day { display: none; }
+  .app { height: auto; padding: 1.5rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom)); border: 0; border-radius: inherit; }
+  .app-title { margin-top: 0; font-size: clamp(1.5rem, 6.9vw, 2rem); font-weight: 400; }
+  .app-why { margin-top: 0.375rem; font-size: 1rem; }
+  :is(.app-start, .app-answers) { margin-top: 1.125rem; }
+  .app-start p { margin-top: 0.25rem; }
+  .app-answers button { min-height: 3.25rem; }
+
+  .phones { --pw: 62vw; flex-wrap: nowrap; overflow-x: auto; li { flex: none; } }
+  .sheet section { grid-template-columns: minmax(0, 1fr); }
+  .promise li:not(.small) { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
+  .last .words { max-width: 30rem; }
+  .home .site-footer { padding-block: 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); p { display: contents; } p span { order: -1; width: 100%; margin: 0; } }
+}
+@media (scripting: enabled) and (max-aspect-ratio: 9/10) {
+  .eye.at-first { --head: calc(6.25rem + 1.2 * var(--h2) + 1.65 * var(--lead)); --u: min(100vw / 7.75, max(6.9svh, (100svh - var(--head) - 17.5rem) / 4.51)); --x: 50vw; --floor: calc(var(--head) + 4.51 * var(--u)); }
+  /* 走过去以后，手机退到左边只露一条边，纸站到中间 */
+  .eye.at-yours { --step: calc((26vw + var(--pw) / 2) / 1.135); }
+  .room:not(.still) {
+    --stand-top: 4.5rem;
+    /* 纸往下多接一截：答完它滑下去，底下不露空 */
+    .hand::before { content: ''; position: absolute; inset: calc(100% - 1px) 0 auto; height: 60svh; background: #f6f6f4; }
+    .scene.first {
+      padding-inline: 0;
+      .hand { top: auto; bottom: 0; right: 0; }
+      .say { top: 4.5rem; bottom: auto; left: var(--gutter); right: var(--gutter); width: auto; }
+    }
+    /* 四段路：上面只露走到的那一段 */
+    .eye.at-road { --floor: 70svh; }
+    .scene.road {
+      --stay: 218svh;
+      .words { top: 4.5rem; width: 100%; }
+      h2 { position: static; margin: 0; }
+      ol { display: grid; margin-top: 0.25rem; }
+      /* 四段同在一格：旧的退干净，新的才出来，两行字不叠着 */
+      li, li.past { color: var(--ink); }
+      li { grid-area: 1 / 1; width: auto; height: auto; flex-wrap: wrap; align-content: start; opacity: 0; transition: opacity 0.14s; }
+      li h3 { font-size: var(--h2); width: 100%; }
+      li p { color: var(--soft); opacity: 1; transition: none; }
+      li.now { opacity: 1; transition: opacity 0.26s 0.14s; }
+      .day { position: static; translate: none; width: auto; margin: 0.5rem 0 0; font-size: 1.0625rem; line-height: 1.45; b { margin-right: 0.5em; } }
+    }
+    :is(.scene.back, .scene.screens, .scene.yours) .words { max-width: none; }
+    .scene.screens {
+      .lead { margin-top: 0.375rem; }
+    }
+    .phones { left: calc(50vw - var(--pw) / 2); }
+    .paper { left: 29vw; width: 65vw; min-height: 74vw; font-size: clamp(0.9375rem, 4.1vw, 1.75rem); --pad: 1.4em; }
+  }
+}
+/* 手机上，三页的说明一次只露一条；也是旧的退干净，新的才出来 */
+@media (scripting: enabled) and (max-aspect-ratio: 9/10), (scripting: enabled) and (max-height: 30rem) {
+  .room:not(.still) .scene.screens {
+    .wide { display: none; }
+    ol { position: relative; margin-top: 0.875rem; }
+    li { position: absolute; inset: 0 0 auto; color: var(--ink); opacity: 0; transition: opacity 0.14s; }
+    li p { color: var(--soft); opacity: 1; transition: none; }
+    li.now { opacity: 1; transition: opacity 0.26s 0.14s; }
+    h3 { font-size: 1.0625rem; font-weight: 600; }
+  }
+}
+/* 矮一点的手机：首屏挤一挤，「还在开发」那句也要看得见 */
+@media (max-aspect-ratio: 9/10) and (max-height: 47rem) {
+  .room { --top: 4.25rem; --text: calc(12.25rem + var(--lines) * var(--h1) + 3 * var(--lead)); --floor: clamp(80svh, 4.51 * var(--u) + var(--text), 91svh); }
+  .app:not(.walked) .app-why { display: none; } /* 答完了这一行写的是做了哪件小事，要留着 */
+  .app-answers button { min-height: 2.875rem; }
+  .room:lang(en):not(.still) .eye.at-road { --floor: 78svh; }
+  .hero { .words > * + * { margin-top: 0.5rem; } .words > .act { margin-top: 0.875rem; gap: 0.5rem; } .btn { min-height: 3rem; } .lead { line-height: 1.5; } .small { font-size: 0.8125rem; line-height: 1.4; } }
+}
+@media (max-aspect-ratio: 9/10) and (min-width: 40rem) { .room { --floor: clamp(78svh, 4.51 * var(--u) + var(--text) + 2.5rem, 91svh); } }
+
+/* 最矮的手机（小屏 iPhone 带着工具栏）：每一处再让几个像素，字和窗都还装得下 */
+@media (max-aspect-ratio: 9/10) and (max-height: 37rem) {
+  .room { --top: 3.75rem; --floor: 93svh; }
+  .hero { .words > .act { margin-top: 0.625rem; } .btn { min-height: 2.75rem; } .small { line-height: 1.3; } }
+  .app { padding-top: 1rem; }
+  .app-title { font-size: 1.375rem; }
+  :is(.app-start, .app-answers) { margin-top: 0.75rem; }
+  .app-answers button { min-height: 2.75rem; }
+  .room:not(.still) {
+    .eye.at-first { --u: max(6svh, (100svh - var(--head) - 17.5rem) / 4.51); }
+    .eye.at-road, &:lang(en) .eye.at-road { --floor: 86svh; }
+  }
+}
+
+/* 最窄的手机 */
+@media (max-aspect-ratio: 9/10) and (max-width: 21.5rem) {
+  .app { padding-top: 1.125rem; }
+  :is(.app-start, .app-answers) { margin-top: 0.75rem; }
+  .room:not(.still) {
+    .eye.at-road, &:lang(en) .eye.at-road { --floor: 85svh; }
+    .scene.road .day { font-size: 0.9375rem; line-height: 1.4; }
+    .scene.screens .lead { display: none; }
+    .scene.yours .lead { font-size: 0.9375rem; line-height: 1.45; }
+    .app-answers span { font-size: 0.8125rem; }
+    .paper { font-size: 0.8125rem; line-height: 1.55; }
+  }
+}
+
+/* 减少动态：会走、会放大的都不动；颜色和深浅的过渡留着，不然一闪一跳更刺眼 */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition-property: color, background-color, opacity, visibility !important; }
 }
