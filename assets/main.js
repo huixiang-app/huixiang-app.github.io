@@ -7,7 +7,7 @@ let going // 正在走的那一段；停下来就没有了
 const roomEl = document.querySelector('#room')
 if (roomEl) {
   // 字先上屏，再开房间：显卡忙的时候，光是开画布就能卡住好几秒。房间画不出来也不要紧：底下有一张静止的图
-  const room = Promise.all([import('./story.js?v=44ead7839e'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
+  const room = Promise.all([import('./story.js?v=a40df9e783'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
   firstDay(roomEl.querySelector('.app'), room)
   header(document.querySelector('.site-header'))
   for (const link of document.querySelectorAll('[data-walk]')) link.addEventListener('click', walk)
