@@ -1,6 +1,6 @@
 // 首页的房间：往下翻，窗一扇一扇开，一天过完，天黑；天又亮了，人走到手机跟前，看它怎么用；翻到最后回到同一间房，只开着一扇窗。
 // 滚动条照常滚，这里只决定「翻到这儿，房间该是什么样子、人站在哪儿、哪段字在墙上」。
-import { COUNT, LOOKS, TALL, createRoom, mixLook, seen, stand, windowAt } from './room.js?v=fc891fb4eb'
+import { COUNT, LOOKS, TALL, createRoom, mixLook, seen, stand, windowAt } from './room.js?v=44ead7839e'
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ramp = (v, from, to) => clamp((v - from) / (to - from))
@@ -108,7 +108,7 @@ export async function story(root, last, write) {
   const flipped = new Uint8Array(COUNT)
   let count = 0
   let closing = 0
-  let answered = 0 // 第一天：1 按了「开始」，窗先透一道缝；2 答完了
+  let answered = false // 第一天答了没有
   let opening = 0 // 第一扇窗推开到哪儿了，按时间走
   let breath = 0 // 等人来点的时候，第一扇窗的窗沿亮几次
   let entrance = 1 // 进门那一下：窗挨个打开
@@ -216,7 +216,7 @@ export async function story(root, last, write) {
       const row = y - at.home.top
       const paper = i && home === view && eyes[0].side < 0 && y > at.hand.top && y < at.hand.bottom + innerHeight * 0.6
       if (row < 0 || row >= at.home.height) rim(els)
-      else if (paper) rim(els, [246, 246, 244])
+      else if (paper) rim(els, [249, 251, 254])
       // 墙上可能有窗穿过，取中间那一档；地上可能有光斑，取偏暗的一档。房间翻走之前化进下面那一页，结尾那间从页里化出来
       else asked[i] = want.push({ els, i, y: row * box.ratio, share: i ? 0.15 : 0.5, over: home === view ? ground : wall, veil: 1 - (home === view ? ramp(at.room.bottom - y, 0, innerHeight * 0.38) : ramp(row, 0, innerHeight * 0.26)) })
     })
@@ -293,9 +293,8 @@ export async function story(root, last, write) {
       entrance = Math.min(1, entrance + dt / 2.6)
       moving = true
     }
-    const ajar = [0, 0.2, 1][answered]
-    if (opening !== ajar) {
-      opening = still ? ajar : opening < ajar ? Math.min(ajar, opening + dt / 1.9) : Math.max(ajar, opening - dt / 0.8)
+    if (opening !== +answered) {
+      opening = still ? +answered : clamp(opening + (answered ? dt / 1.9 : -dt / 0.8))
       moving = true
     }
     // 第一扇窗单独关着、等人来点：窗沿亮三次，就停
@@ -324,7 +323,6 @@ export async function story(root, last, write) {
     look = mixLook(look, looks.first, warm)
     const dark = ramp(hour, 5.2, 6.4) * (1 - ramp(hour, 7.4, 8.4))
     root.classList.toggle('dark', hour > 5.4 && hour < 8.5)
-    root.classList.toggle('opened', answered === 2 && on.first.shown > 0.5)
     const eye = camera(now.eye)
     const glow = 0.8 - 0.55 * Math.cos(breath * 2 * Math.PI)
     paint(eye, { q, look, drift: now.drift, wind: now.wind, leak: [0.34 * alone, alone * glow * (1 - ramp(q[0], 0, 0.3))], beam: 0.11 * alone, stars: dark * 0.9, things: place(eye) })
@@ -421,7 +419,7 @@ export async function story(root, last, write) {
     if (s && (s.shown < 1 || -root.getBoundingClientRect().top < s.from) && e.target.matches(':focus-visible')) scrollTo({ top: root.offsetTop + s.from + (s === on.hero ? 0 : innerHeight * 0.13), behavior: 'instant' })
   })
   return {
-    /** 第一天答到哪一步了。返回人离站定还差多远：没走到、快走开了都不是 0。 */
+    /** 第一天答了，或者又放回去了。返回人离站定还差多远：没走到、快走开了都不是 0。 */
     answer(value) {
       answered = value
       wake()

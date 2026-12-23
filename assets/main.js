@@ -7,7 +7,7 @@ let going // 正在走的那一段；停下来就没有了
 const roomEl = document.querySelector('#room')
 if (roomEl) {
   // 字先上屏，再开房间：显卡忙的时候，光是开画布就能卡住好几秒。房间画不出来也不要紧：底下有一张静止的图
-  const room = Promise.all([import('./story.js?v=fc891fb4eb'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
+  const room = Promise.all([import('./story.js?v=44ead7839e'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
   firstDay(roomEl.querySelector('.app'), room)
   header(document.querySelector('.site-header'))
   for (const link of document.querySelectorAll('[data-walk]')) link.addEventListener('click', walk)
@@ -25,56 +25,64 @@ function write(el, text) {
   el.replaceChildren(...(parts.length < 2 ? parts : parts.map((part) => Object.assign(document.createElement('span'), { className: 'part', textContent: part }))))
 }
 
-/** 第一天的那件小事可以真的做，照着应用来：按「开始」，窗透出一道缝；再答一个，三种都算走过，窗打开。什么都不存，刷新就从头来。 */
+/** 第一天的那件小事可以真的做，照着应用来：「做了」或者「先放下」，两种都算走过，手机里的窗和墙上的窗一起开。
+    放下的，还能让明天那件小一点。什么都不存，刷新就从头来。 */
 function firstDay(app, room) {
   const at = (name) => app.querySelector(name)
-  const [title, why, start, answers, undo] = ['.app-title', '.app-why', '.app-start', '.app-answers', '[data-undo]'].map(at)
-  const [ask, after] = roomEl.querySelector('.say').children
+  const [title, why, promise, ask, done] = ['.app-title', '.app-why', '.app-promise', '.app-ask', '.app-done'].map(at)
+  const [did, smaller, swap, later, undo, tomorrow] = ['done', 'smaller', 'swap', 'later', 'undo', 'tomorrow'].map((name) => at(`[data-${name}]`))
+  const [before, after] = roomEl.querySelector('.say').children
   const week = JSON.parse(app.dataset.steps)
   let step = 0
-  let small = false
-  /** 告诉房间答到哪一步了。人还没走到位就动了手，替他把剩下几步走完：墙上的字要站定了才看得见。
+  let small = false // 要过小一点的，换一件也还是小的，应用就是这样
+  let answer // walked 做了，aside 先放下；还没答就没有
+  let easier = false // 说好了明天改小一点
+  /** 告诉房间答了没有。人还没走到位就动了手，替他把剩下几步走完：墙上的字要站定了才看得见。
       房间来得晚，人已经翻走了，就不拉他回来。 */
-  const tell = (stage) => {
+  const tell = () => {
     const here = scrollY
-    room.then((r) => { const way = r?.answer(stage); if (way && !going && Math.abs(scrollY - here) < 2) stroll(way) })
+    room.then((r) => { const way = r?.answer(!!answer); if (way && !going && Math.abs(scrollY - here) < 2) stroll(way) })
   }
-  /** 0 还没开始，1 开始了，2 答完了。 */
-  function show(stage, answer) {
+  function show() {
     const tall = app.offsetHeight
-    const [text, reason, smaller] = week[step]
-    const today = small ? smaller : text
-    app.classList.toggle('walked', stage === 2)
-    write(title, stage === 2 ? app.dataset[answer === 'later' ? 'aside' : 'walked'] : today)
-    write(why, stage === 2 ? today : reason)
-    start.hidden = stage !== 0
-    at('[data-smaller]').hidden = small
-    answers.hidden = stage !== 1
-    undo.hidden = stage !== 2
-    ask.hidden = stage === 2
-    after.hidden = stage !== 2
-    for (const b of answers.querySelectorAll('button')) b.setAttribute('aria-pressed', stage === 2 && b.dataset.answer === answer)
-    tell(stage)
+    const [text, reason, less] = week[step]
+    app.classList.toggle('walked', !!answer)
+    write(title, answer ? app.dataset[answer] : small ? less : text)
+    write(why, answer ? text : reason)
+    promise.hidden = !easier
+    ask.hidden = before.hidden = !!answer
+    done.hidden = after.hidden = !answer
+    smaller.hidden = small
+    tomorrow.hidden = answer !== 'aside' || easier
+    tell()
     // 手机上它是一张从底下升上来的纸：字多了少了，纸就慢慢升、慢慢退
-    const less = tall - app.offsetHeight
-    if (tall && less && !calm.matches) app.parentElement.animate([{ transform: `translateY(${-less}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
+    const drop = tall - app.offsetHeight
+    if (tall && drop && !calm.matches) app.parentElement.animate([{ transform: `translateY(${-drop}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
   }
-  /** 换一页以后，键盘的焦点跟到新的那个按钮上。 */
-  const go = (from, to, ...how) => { const keyboard = from.matches(':focus-visible'); show(...how); if (keyboard) to().focus() }
-  const main = at('[data-start]')
-  main.addEventListener('click', () => go(main, () => answers.querySelector('button'), 1))
-  at('[data-smaller]').addEventListener('click', () => { small = true; go(at('[data-smaller]'), () => main, 0) })
-  at('[data-swap]').addEventListener('click', () => { step = (step + 1) % week.length; small = false; show(0) })
-  for (const b of answers.querySelectorAll('button')) {
-    b.addEventListener('click', () => {
-      b.setAttribute('aria-pressed', 'true')
-      tell(2)
-      setTimeout(() => go(b, () => undo, 2, b.dataset.answer), 420) // 蓝点亮一下，再翻页
-    })
-  }
-  undo.addEventListener('click', () => go(undo, () => main, 0))
-  at('.app-day').textContent = new Date().toLocaleDateString(document.documentElement.lang, { weekday: 'long' })
-  for (const b of start.querySelectorAll('button')) b.disabled = false
+  /** 按一下，换一页。按的那个收走了，键盘的焦点跟到接下来的那个上。 */
+  const press = (button, change, next) => button.addEventListener('click', () => {
+    const keyboard = button.matches(':focus-visible')
+    change()
+    show()
+    if (keyboard) next.focus()
+  })
+  press(did, () => { answer = 'walked' }, undo)
+  press(smaller, () => { small = true }, did)
+  press(swap, () => { step = (step + 1) % week.length }, swap)
+  press(later, () => { answer = 'aside' }, undo)
+  press(undo, () => { answer = undefined; easier = false }, did)
+  press(tomorrow, () => { easier = true }, undo)
+  app.addEventListener('touchstart', () => {}, { passive: true }) // iPhone 的 Safari 要有人听着手指，按下去的样子才出来
+  at('.app-day span').textContent = today()
+  for (const b of app.querySelectorAll('button')) b.disabled = false
+}
+
+/** 今天是几月几日、星期几，照应用的写法（lib/day-said.ts）：哪个在前看语言，英文照英国的。 */
+function today() {
+  const lang = document.documentElement.lang.replace(/^en$/, 'en-GB')
+  const [date, week] = [{ month: 'long', day: 'numeric' }, { weekday: 'long' }].map((how) => new Date().toLocaleDateString(lang, how))
+  const [first] = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', weekday: 'long' }).formatToParts()
+  return (first.type === 'weekday' ? [week, date] : [date, week]).join(' ')
 }
 
 /** 去下一幕是走过去，不是一下跳到。别的和普通链接一样：地址换掉，返回键回得来，走到了键盘和读屏从那儿接着走。 */

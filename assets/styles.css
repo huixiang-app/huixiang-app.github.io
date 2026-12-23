@@ -148,39 +148,39 @@ nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-dec
 
 /* ── 手机 ── 照 iPhone 画：一圈钛边，左边被窗那头的光擦亮，里面是黑边和屏幕 */
 .phone { padding: calc(var(--pw) * 0.0115); border-radius: calc(var(--pw) * 0.165); background: linear-gradient(90deg, #fff, #e6edf5 1.2%, #aab6c5 3%, #76849a 50%, #5d6b80 97.5%, #8a98ab 99%, #aebaca); box-shadow: inset 0 1px 1px #fff, 0 0 1px rgb(var(--shade) / 0.5); }
-.screen { position: relative; overflow: hidden; border: calc(var(--pw) * 0.0235) solid #07090c; border-radius: calc(var(--pw) * 0.154); background: #f6f6f4; }
+.screen { position: relative; overflow: hidden; border: calc(var(--pw) * 0.0235) solid #07090c; border-radius: calc(var(--pw) * 0.154); background: #f9fbfe; }
 .screen::before { content: ''; position: absolute; top: calc(var(--pw) * 0.031); left: 50%; translate: -50%; width: 31.5%; height: calc(var(--pw) * 0.085); border-radius: 99px; background: #07090c; }
 .phones .screen { padding-top: calc(var(--pw) * 0.123); }
 .phones img { width: 100%; }
 
-/* 第一天，拿在手里的应用。照应用的「今天」页：--pt 是应用里的一个点 */
+/* 第一天，拿在手里的应用。照 iPhone 上的「今天」页画：--pt 是应用里的一个点，颜色、大小、间隔都是应用的 */
 .hand { --pw: var(--hand); --pt: calc(var(--pw) * 0.93 / 390); width: var(--pw); aspect-ratio: 1 / 2.077; box-shadow: inset 0 1px 1px #fff, 0 0 1px rgb(var(--shade) / 0.5), 0 calc(var(--pw) * 0.06) calc(var(--pw) * 0.24) rgb(var(--shade) / 0.2); }
-.app { height: 100%; padding: calc(52 * var(--pt)) calc(28 * var(--pt)) 0; color: #33393d; font-size: calc(17 * var(--pt)); line-height: 1.5; }
-.app-bar { display: flex; align-items: center; gap: calc(16 * var(--pt)); height: calc(54 * var(--pt)); margin-inline: calc(-12 * var(--pt)); }
-.app-bar .mark { width: calc(26 * var(--pt)); height: auto; margin-right: auto; }
-.app-bar svg:not(.mark) { width: calc(20 * var(--pt)); fill: none; stroke: #646b70; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.app-small { font-size: calc(15 * var(--pt)); color: #646b70; }
-.app-day { margin-top: calc(26 * var(--pt)); }
-.app-dots { width: calc(130 * var(--pt)); margin-top: calc(24 * var(--pt)); fill: none; stroke: rgb(51 57 61 / 0.32); stroke-width: 0.6; }
-.app-dots .on { fill: #3674aa; stroke: none; transform: scale(0); transform-origin: 6.75px 6.75px; }
-.app-title { margin-top: calc(28 * var(--pt)); font-size: calc(32 * var(--pt)); font-weight: 300; line-height: 1.25; text-wrap: balance; }
-:lang(en) .app-title { letter-spacing: -0.03em; }
-.app-why { margin-top: calc(12 * var(--pt)); color: #646b70; text-wrap: balance; }
-.app-start { margin-top: calc(30 * var(--pt)); text-align: center; p { display: flex; justify-content: center; gap: calc(16 * var(--pt)); margin-top: calc(8 * var(--pt)); } p button { min-height: calc(44 * var(--pt)); padding-inline: calc(8 * var(--pt)); } }
-.app-main { width: 100%; min-height: calc(56 * var(--pt)); border-radius: 99px; background: #3674aa; color: #fff; font-weight: 500; text-align: center; transition: background-color 0.2s, transform 0.2s; }
-.app-main:active { transform: scale(0.98); }
+.app { height: 100%; padding: calc(52 * var(--pt)) calc(28 * var(--pt)) 0; color: #1b2536; font-size: calc(17 * var(--pt)); line-height: 1.53; }
+.app-bar { display: flex; align-items: center; justify-content: space-between; height: calc(52 * var(--pt)); font-size: calc(26 * var(--pt)); font-weight: 500; svg { width: calc(22 * var(--pt)); fill: none; stroke: #566072; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } }
+.app-day { display: flex; justify-content: space-between; margin-top: calc(10 * var(--pt)); font-size: calc(15 * var(--pt)); line-height: calc(4 / 3); color: #566072; font-variant-numeric: tabular-nums; text-autospace: no-autospace; }
+/* 二十八扇窗。答完了，第一扇的挡板往左下滑开，露出外面的天；放回去就合上，合严了天才收走 */
+.app-wall { width: 100%; margin-top: calc(18 * var(--pt)); overflow: visible; fill: #edf1f7; }
+.app-wall .sky { fill: #e3f1fe; visibility: hidden; transition: visibility 0s 0.32s; }
+.app-wall .cover { transition: transform 0.32s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.app-wall .ring { fill: none; stroke: #2463d6; stroke-width: 1.5; }
+.walked .app-wall { .sky { visibility: visible; transition-delay: 0s; } .cover { transform: translate(-23.68px, 23.68px); } }
+.app-title { margin-top: calc(32 * var(--pt)); font-size: calc(29 * var(--pt)); font-weight: 500; line-height: 1.276; text-wrap: balance; }
+:is(.app-why, .app-promise) { margin-top: calc(12 * var(--pt)); color: #566072; text-wrap: balance; }
+.app-ask { margin-top: calc(32 * var(--pt)); p { justify-content: center; margin-top: calc(10 * var(--pt)); } }
+.app-main { width: 100%; min-height: calc(52 * var(--pt)); border-radius: 99px; background: #2463d6; color: #fff; font-weight: 500; text-align: center; transition: background-color 0.16s, transform 0.16s; }
 .app-main:focus-visible { border-radius: 99px; }
-.app-answers { margin-top: calc(30 * var(--pt)); border-block: 1px solid #dfdfdc; }
-.app-answers li + li { margin: 0; border-top: 1px solid #dfdfdc; }
-.app-answers button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75em; width: 100%; min-height: calc(56 * var(--pt)); }
-.app-answers span { font-size: calc(15 * var(--pt)); color: #646b70; }
-/* 选中的那一行，点在左边页边上：字守左边线，后面那半句守右边线 */
-.app-answers button::before { content: ''; position: absolute; top: calc(50% - 3 * var(--pt)); left: calc(-16 * var(--pt)); width: calc(6 * var(--pt)); height: calc(6 * var(--pt)); border-radius: 50%; background: #3674aa; opacity: 0; transition: opacity 0.15s; }
-.app-answers [aria-pressed='true']::before { opacity: 1; }
-.app-back button { min-height: calc(44 * var(--pt)); margin-top: calc(10 * var(--pt)); }
-.app:not(.walked) .app-back { display: none; }
-.app.walked { .app-dots .on { transform: none; transition: transform 1s cubic-bezier(0.2, 0.9, 0.2, 1); } }
-@media (hover: hover) { .app-main:enabled:hover { background: #2d659a; } .app-answers button:hover { color: #000; background: linear-gradient(90deg, transparent, rgb(51 57 61 / 0.05), transparent); } }
+/* 下面那排小字的按钮 */
+:is(.app-ask p, .app-done) { display: flex; gap: min(32 * var(--pt), 8vw); button { min-height: calc(44 * var(--pt)); font-size: calc(15 * var(--pt)); color: #566072; white-space: nowrap; transition: color 0.16s, opacity 0.16s, transform 0.16s; } }
+.app-done { margin-top: calc(20 * var(--pt)); }
+/* 最底下那一排只是样子。电脑上手机露到半截为止，方一点的窗口和横着的平板才看得见它 */
+.app-tabs { position: absolute; inset: calc(756 * var(--pt)) calc(28 * var(--pt)) auto; display: flex; align-items: center; justify-content: space-between; height: calc(52 * var(--pt)); font-size: calc(15 * var(--pt)); color: #566072; span:first-child { font-weight: 500; color: #1b2536; } svg { width: calc(44 * var(--pt)); fill: none; stroke: #1b2536; stroke-width: 1.75; stroke-linecap: round; } circle { stroke: #d1d5da; stroke-width: 1; } }
+@media (hover: hover) { .app-main:enabled:hover { background: #1f58c0; } :is(.app-ask p, .app-done) button:enabled:hover { color: #1b2536; } }
+/* 按下去也照应用：鼠标按，都缩一点；手指按，小字当场淡一下、松开慢慢回来，主按钮多缩一点 */
+.app button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; &:enabled:active { transform: scale(0.97); } }
+@media (hover: none) {
+  .app .app-main:enabled:active { transform: scale(0.95); }
+  :is(.app-ask p, .app-done) button:enabled:active { transform: none; opacity: 0.45; transition-duration: 0s; }
+}
 
 /* 一张纸：文件里写着什么，上面就是什么 */
 .paper { --pad: 1.9em; padding: var(--pad) var(--pad) calc(var(--pad) * 1.6); background: linear-gradient(100deg, #fffefb, #f3f5f8); box-shadow: inset 1px 1px 0 #fff, 0 0 1px rgb(var(--shade) / 0.6); line-height: 1.7; }
@@ -364,10 +364,13 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
   .words > .act { margin-top: 1.125rem; gap: 0.5rem; .small { line-height: 1.4; } }
   .home .site-footer { padding-block: 0.5rem; }
   .hand { --pt: 0.0555rem; aspect-ratio: auto; height: 100svh; }
-  .screen.app::before, .app-bar, .app-day, .app-dots, .app:not(.walked) .app-why { display: none; }
-  .app { padding-top: 1rem; }
+  .screen.app::before, .app-head, .app-tabs { display: none; }
+  .app { padding-top: 1.25rem; }
   .app-title { margin-top: 0; font-size: 1.375rem; }
-  :is(.app-start, .app-answers) { margin-top: 0.75rem; }
+  :is(.app-why, .app-promise) { margin-top: 0.375rem; }
+  .app-ask { margin-top: 1rem; p { margin-top: 0.25rem; } }
+  .app-done { margin-top: 0.5rem; }
+  :is(.app-ask p, .app-done) button { min-height: 2.75rem; }
   .room:not(.still) .scene.road .day { font-size: 0.8125rem; line-height: 1.25; }
   .room:not(.still) .scene.road li p { font-size: 0.9375rem; }
   .room:not(.still) .scene.first .say .lead { margin-top: 0; font-size: 0.9375rem; line-height: 1.4; }
@@ -378,9 +381,10 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
   .hero { .words > .act { margin-top: 0.75rem; } .btn { min-height: 2.75rem; } .small { display: none; } } /* 按钮已经站到地面上，旁边是光斑，放不下字了 */
   .home .site-header.slim { padding-block: 0; }
   .app { padding: 0.75rem 1.125rem 0; }
-  .app-title { font-size: 1.125rem; font-weight: 400; }
-  .app-main { min-height: 2.75rem; font-size: 0.875rem; }
-  .app-answers { button { min-height: 2.625rem; white-space: nowrap; } span { font-size: 0.75rem; line-height: 1.25; white-space: normal; text-align: right; } }
+  .app-title { font-size: 1.125rem; }
+  .app:not(.walked) .app-why { display: none; } /* 答完了这一行写的是做了哪件小事，要留着 */
+  .app-main { min-height: 2.75rem; }
+  :is(.app-ask p, .app-done) { gap: min(32 * var(--pt), 1.8vw); button { font-size: min(15 * var(--pt), 1.8vw); } }
   .room:not(.still) {
     .scene.first .say { left: calc(var(--hand) + 1.25rem); right: calc(6.72 * var(--near) + 1.25rem); bottom: calc(1.75 * var(--near)); width: auto; height: calc(5.3 * var(--near)); display: grid; align-content: center; }
     .scene.road .day { top: calc(4.3 * var(--u)); font-size: 0.75rem; line-height: 1.15; }
@@ -404,13 +408,12 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
 
   /* 第一天：上面是窗，下面是应用，像一张纸从底下升上来，按钮在拇指够得到的地方 */
   .hand { --pw: 100%; --pt: 0.0625rem; width: auto; aspect-ratio: auto; padding: 0; background: none; border-radius: 1.75rem 1.75rem 0 0; box-shadow: 0 0 0 1px rgb(var(--shade) / 0.06), 0 -0.5rem 2.5rem rgb(var(--shade) / 0.16); }
-  .screen.app::before, .app-bar, .app-dots, .app-day { display: none; }
+  .screen.app::before, .app-head, .app-tabs { display: none; } /* 墙上就是那二十八扇窗，手里不用再画一遍 */
   .app { height: auto; padding: 1.5rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom)); border: 0; border-radius: inherit; }
-  .app-title { margin-top: 0; font-size: clamp(1.5rem, 6.9vw, 2rem); font-weight: 400; }
-  .app-why { margin-top: 0.375rem; font-size: 1rem; }
-  :is(.app-start, .app-answers) { margin-top: 1.125rem; }
-  .app-start p { margin-top: 0.25rem; }
-  .app-answers button { min-height: 3.25rem; }
+  .app-title { margin-top: 0; font-size: clamp(1.5rem, min(7.4vw, 3.7svh), 2rem); }
+  :is(.app-why, .app-promise) { margin-top: 0.5rem; }
+  .app-ask { margin-top: 1.25rem; p { margin-top: 0.25rem; } }
+  .app-done { margin-top: 0.75rem; }
 
   .phones { --pw: 62vw; flex-wrap: nowrap; overflow-x: auto; li { flex: none; } }
   .sheet section { grid-template-columns: minmax(0, 1fr); }
@@ -425,7 +428,7 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
   .room:not(.still) {
     --stand-top: 4.5rem;
     /* 纸往下多接一截：答完它滑下去，底下不露空 */
-    .hand::before { content: ''; position: absolute; inset: calc(100% - 1px) 0 auto; height: 60svh; background: #f6f6f4; }
+    .hand::before { content: ''; position: absolute; inset: calc(100% - 1px) 0 auto; height: 60svh; background: #f9fbfe; }
     .scene.first {
       padding-inline: 0;
       .hand { top: auto; bottom: 0; right: 0; }
@@ -468,8 +471,8 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
 /* 矮一点的手机：首屏挤一挤，「还在开发」那句也要看得见 */
 @media (max-aspect-ratio: 9/10) and (max-height: 47rem) {
   .room { --top: 4.25rem; --text: calc(12.25rem + var(--lines) * var(--h1) + 3 * var(--lead)); --floor: clamp(80svh, 4.51 * var(--u) + var(--text), 91svh); }
-  .app:not(.walked) .app-why { display: none; } /* 答完了这一行写的是做了哪件小事，要留着 */
-  .app-answers button { min-height: 2.875rem; }
+  .app { padding-top: 1.25rem; }
+  .app-ask { margin-top: 1rem; }
   .room:lang(en):not(.still) .eye.at-road { --floor: 78svh; }
   .hero { .words > * + * { margin-top: 0.5rem; } .words > .act { margin-top: 0.875rem; gap: 0.5rem; } .btn { min-height: 3rem; } .lead { line-height: 1.5; } .small { font-size: 0.8125rem; line-height: 1.4; } }
 }
@@ -481,8 +484,8 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
   .hero { .words > .act { margin-top: 0.625rem; } .btn { min-height: 2.75rem; } .small { line-height: 1.3; } }
   .app { padding-top: 1rem; }
   .app-title { font-size: 1.375rem; }
-  :is(.app-start, .app-answers) { margin-top: 0.75rem; }
-  .app-answers button { min-height: 2.75rem; }
+  .app:not(.walked) .app-why { display: none; } /* 答完了这一行写的是做了哪件小事，要留着 */
+  .app-ask { margin-top: 0.75rem; }
   .room:not(.still) {
     .eye.at-first { --u: max(6svh, (100svh - var(--head) - 17.5rem) / 4.51); }
     .eye.at-road, &:lang(en) .eye.at-road { --floor: 86svh; }
@@ -492,13 +495,12 @@ details p { max-width: 40rem; padding: 0 2.5rem 1.5rem 0; color: var(--soft); }
 /* 最窄的手机 */
 @media (max-aspect-ratio: 9/10) and (max-width: 21.5rem) {
   .app { padding-top: 1.125rem; }
-  :is(.app-start, .app-answers) { margin-top: 0.75rem; }
+  .app-ask { margin-top: 0.75rem; }
   .room:not(.still) {
     .eye.at-road, &:lang(en) .eye.at-road { --floor: 85svh; }
     .scene.road .day { font-size: 0.9375rem; line-height: 1.4; }
     .scene.screens .lead { display: none; }
     .scene.yours .lead { font-size: 0.9375rem; line-height: 1.45; }
-    .app-answers span { font-size: 0.8125rem; }
     .paper { font-size: 0.8125rem; line-height: 1.55; }
   }
 }
