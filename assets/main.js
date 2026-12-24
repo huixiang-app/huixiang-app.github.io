@@ -7,7 +7,7 @@ let going // 正在走的那一段；停下来就没有了
 const roomEl = document.querySelector('#room')
 if (roomEl) {
   // 字先上屏，再开房间：显卡忙的时候，光是开画布就能卡住好几秒。房间画不出来也不要紧：底下有一张静止的图
-  const room = Promise.all([import('./story.js?v=a40df9e783'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
+  const room = Promise.all([import('./story.js?v=a239ce11af'), painted()]).then(([{ story }]) => story(roomEl, document.querySelector('.last'), write)).catch(() => void roomEl.classList.add('still'))
   firstDay(roomEl.querySelector('.app'), room)
   header(document.querySelector('.site-header'))
   for (const link of document.querySelectorAll('[data-walk]')) link.addEventListener('click', walk)
@@ -21,7 +21,7 @@ function painted() {
 
 /** 会换的字也按标点断行，和页面上别处一样。 */
 function write(el, text) {
-  const parts = text.split(/(?<=[，。；：？！])/)
+  const parts = text.split(/(?<=[，、。；：？！])/)
   el.replaceChildren(...(parts.length < 2 ? parts : parts.map((part) => Object.assign(document.createElement('span'), { className: 'part', textContent: part }))))
 }
 
@@ -77,12 +77,12 @@ function firstDay(app, room) {
   for (const b of app.querySelectorAll('button')) b.disabled = false
 }
 
-/** 今天是几月几日、星期几，照应用的写法（lib/day-said.ts）：哪个在前看语言，英文照英国的。 */
+/** 今天是几月几日、星期几，照应用的写法（lib/day-said.ts）：哪个在前、中间有没有逗号看语言，英文照英国的。 */
 function today() {
   const lang = document.documentElement.lang.replace(/^en$/, 'en-GB')
   const [date, week] = [{ month: 'long', day: 'numeric' }, { weekday: 'long' }].map((how) => new Date().toLocaleDateString(lang, how))
-  const [first] = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', weekday: 'long' }).formatToParts()
-  return (first.type === 'weekday' ? [week, date] : [date, week]).join(' ')
+  const [first, next] = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', weekday: 'long' }).formatToParts()
+  return first.type === 'weekday' ? `${first.value}${next.value.trimEnd()} ${date}` : `${date} ${week}`
 }
 
 /** 去下一幕是走过去，不是一下跳到。别的和普通链接一样：地址换掉，返回键回得来，走到了键盘和读屏从那儿接着走。 */
@@ -128,6 +128,7 @@ function film(link, box) {
   let fading // 关的时候，声音一点点轻下去
   let loud = 1 // 关之前多大声
   let over = false // 在系统的全屏里放完了，正要出来，出来就关上
+  let told = false // 译文替人打开过没有
   /** 从小圆窗开到四角都露出来；减少动态时只淡入淡出。 */
   const iris = (direction) => {
     const { left, top, width } = link.firstElementChild.getBoundingClientRect()
@@ -160,6 +161,9 @@ function film(link, box) {
     box.toggleAttribute('data-keys', !e.detail)
     video.controls = !e.detail
     fit()
+    // 放的是别的语言的片子，译文一开始就该在。Safari 要系统里开了字幕才认 <track default>，所以替它打开；只管头一回，之后开还是关听人的。
+    if (!told) for (const track of video.textTracks) if (track.kind === 'subtitles') track.mode = 'showing'
+    told = true
     const { currentTime } = video
     if (currentTime) video.currentTime = currentTime // 不说清楚从哪儿接着放，Safari 会跳到最近的关键帧，差出两三秒
     box.showModal()
@@ -240,6 +244,7 @@ function header(bar) {
   const yours = roomEl.querySelector('.scene.yours')
   const pin = yours.querySelector('.pin')
   const last = document.querySelector('.last')
+  const menu = bar.querySelector('[popover]')
   const theme = document.querySelector('meta[name="theme-color"]')
   const tall = matchMedia('(max-aspect-ratio: 9/10)')
   const update = () => {
@@ -251,6 +256,7 @@ function header(bar) {
     const dark = roomEl.classList.contains('dark')
     bar.style.opacity = clear
     bar.classList.toggle('blank', !clear)
+    if (!clear || bar.classList.contains('away')) menu.hidePopover?.() // 页头退了，开着的语言单子也收起来
     bar.classList.toggle('slim', scrollY > vh * (tall.matches ? 0.25 : 0.6))
     bar.classList.toggle('dark', dark)
     theme.content = dark ? '#1f2937' : '#ced5e7' // 手机浏览器的顶栏跟着天黑

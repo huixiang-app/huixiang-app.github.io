@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="abc">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
@@ -10,8 +10,18 @@
   <meta name="theme-color" content="#ced5e7">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://huixiang-app.github.io/privacy/">
+  <link rel="alternate" hreflang="de" href="https://huixiang-app.github.io/de/privacy/">
   <link rel="alternate" hreflang="en" href="https://huixiang-app.github.io/privacy/">
+  <link rel="alternate" hreflang="es" href="https://huixiang-app.github.io/es/privacy/">
+  <link rel="alternate" hreflang="fr" href="https://huixiang-app.github.io/fr/privacy/">
+  <link rel="alternate" hreflang="it" href="https://huixiang-app.github.io/it/privacy/">
+  <link rel="alternate" hreflang="nl" href="https://huixiang-app.github.io/nl/privacy/">
+  <link rel="alternate" hreflang="pt" href="https://huixiang-app.github.io/pt/privacy/">
+  <link rel="alternate" hreflang="ru" href="https://huixiang-app.github.io/ru/privacy/">
+  <link rel="alternate" hreflang="ja" href="https://huixiang-app.github.io/ja/privacy/">
+  <link rel="alternate" hreflang="ko" href="https://huixiang-app.github.io/ko/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://huixiang-app.github.io/zh/privacy/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://huixiang-app.github.io/zh-tw/privacy/">
   <link rel="alternate" hreflang="x-default" href="https://huixiang-app.github.io/privacy/">
   <meta property="og:url" content="https://huixiang-app.github.io/privacy/">
   <meta property="og:image" content="https://huixiang-app.github.io/assets/og-en.jpg">
@@ -25,8 +35,8 @@
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=a40df9e783">
-  <script type="module" src="/assets/main.js?v=a40df9e783"></script>
+  <link rel="stylesheet" href="/assets/styles.css?v=a239ce11af">
+  <script type="module" src="/assets/main.js?v=a239ce11af"></script>
 </head>
 <body>
 <a class="skip-link visually-hidden" href="#top">Skip to main content</a>
@@ -37,7 +47,23 @@
       <li><a href="/#road">The road</a></li>
       <li><a href="/#yours">Your files</a></li>
       <li><a href="/#faq">Questions</a></li>
-      <li class="lang-link"><a href="/zh/privacy/" lang="zh-Hans" hreflang="zh-Hans">中文</a></li>
+      <li class="langs">
+        <button type="button" popovertarget="langs" aria-controls="langs"><span class="visually-hidden">Language </span>English<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+        <ul id="langs" popover>
+          <li><a href="/de/privacy/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="/privacy/" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="/es/privacy/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/fr/privacy/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="/it/privacy/" lang="it" hreflang="it">Italiano</a></li>
+          <li><a href="/nl/privacy/" lang="nl" hreflang="nl">Nederlands</a></li>
+          <li><a href="/pt/privacy/" lang="pt-BR" hreflang="pt">Português</a></li>
+          <li><a href="/ru/privacy/" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="/ja/privacy/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="/ko/privacy/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="/zh/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="/zh-tw/privacy/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </header>
@@ -60,7 +86,7 @@
     <p>The app sends nothing to our relay mailbox (on Cloudflare’s servers) until you join a Group. Sent once you join: the name you chose; for each of the last two weeks’ days, whether it was “done”, “rest” or “not yet”; and whom you clapped for or nudged. What you actually did is not sent.</p>
     <p>Sent only when you choose to: a note or journal entry on which you tap “Share with family” or “Show family too” (the words of its title and text, kept up to date when you edit it, but no pictures and no properties such as place or tags); lines you write back to family (up to 140 characters each, only the latest few); and, off by default, how many habits you checked in and how many were due on each of the last two weeks’ days (just those two numbers). Notes, journal entries and health records you have not shared are never sent.</p>
     <p>All of this is encrypted on your device with the invitation code before it leaves, and only the group’s members hold that key: neither we nor Cloudflare can read it. Cloudflare can see the network address of the connection.</p>
-    <p>“Stop sharing”, or deleting the note in the app, deletes the copy you sent right away; leaving the group deletes everything you sent right away. What you do offline is caught up the next time you open the app online. A note you rename or move stays shared, and the others see it as it is now. A note deleted outside the app is taken back a day later. If you use the app on two devices, update both: one still on an older version may send a copy again. A member’s part is deleted after 60 days without an update; if the whole group stops, 60 days after its last update.</p>
+    <p>“Stop sharing”, or deleting the note in the app, deletes the copy you sent right away; leaving the group deletes everything you sent right away. What you do offline is caught up the next time you open the app online. A note you rename or move stays shared, and the others see it as it is now. A note deleted outside the app is taken back a day later. If you use the app on two devices, update both: one still on an older version may send a copy again. A member’s part is deleted after 60 days without an update; if the whole group stops, 60 days after its last update.</p>
     <h2>The Echo app: other connections</h2>
     <p>The app goes online only when you use one of these, and it talks to that service, not to us. Each can see your network address and what you send, and has its own privacy policy:</p>
     <p>News fetches articles and pictures from the publishers you follow. Searching in Shelf sends the title you typed to Bangumi, TMDB or Open Library. Web clipping opens the address you give it. The job market charts get public numbers from Indeed Hiring Lab (on GitHub) and Statistics Netherlands; all the request says is which country you are looking at.</p>
@@ -77,7 +103,23 @@
   <nav aria-label="Footer">
     <ul>
       <li><a href="/">Home</a></li>
-      <li class="lang-link"><a href="/zh/privacy/" lang="zh-Hans" hreflang="zh-Hans">中文</a></li>
+      <li class="langs">
+        <button type="button" popovertarget="langs-foot" aria-controls="langs-foot"><span class="visually-hidden">Language </span>English<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+        <ul id="langs-foot" popover>
+          <li><a href="/de/privacy/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="/privacy/" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="/es/privacy/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/fr/privacy/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="/it/privacy/" lang="it" hreflang="it">Italiano</a></li>
+          <li><a href="/nl/privacy/" lang="nl" hreflang="nl">Nederlands</a></li>
+          <li><a href="/pt/privacy/" lang="pt-BR" hreflang="pt">Português</a></li>
+          <li><a href="/ru/privacy/" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="/ja/privacy/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="/ko/privacy/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="/zh/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="/zh-tw/privacy/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </footer>
